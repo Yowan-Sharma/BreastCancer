@@ -1,0 +1,58 @@
+# Central Configuration for IEEE Biology-Driven Metastatic Site Prediction Framework
+
+project:
+  title: "Biology-Driven Explainable AI Framework for Organ-Specific Breast Cancer Metastasis Prediction"
+  version: "2.0.0"
+  random_seed: 42
+
+data:
+  series_matrix_path: "/Users/yowansharma/Desktop/BreastCancer/GSE175692_series_matrix.txt"
+  raw_data_path: "/Users/yowansharma/Desktop/BreastCancer/GSE175692_raw_data.txt"
+  accession: "GSE175692"
+  n_samples: 184
+  n_genes: 771
+
+target_organs:
+  - "Brain"
+  - "Bone"
+  - "Liver"
+  - "Lung/Pleura"
+  - "Lymph Node"
+  - "Other"
+
+harmonisation:
+  variance_threshold: 0.01
+  apply_zscore: true
+
+cbre:
+  latent_dim: 6
+  epochs: 200
+  batch_size: 32
+  learning_rate: 0.001
+  states:
+    - "Hormonal_Signalling"
+    - "Cell_Cycle"
+    - "Immune_Activity"
+    - "EMT_Invasion"
+    - "Proliferation"
+    - "Metastatic_Aggressiveness"
+
+cgile:
+  num_heads: 2
+  embed_dim: 6
+
+amsoe:
+  candidate_models:
+    - "LightGBM"
+    - "HistGradientBoosting"
+    - "ExtraTrees"
+    - "XGBoost"
+    - "SVM"
+  primary_metric: "macro_f1"
+  cv_folds: 5
+  n_iter_search: 10
+
+evaluation:
+  figures_dir: "./output/figures"
+  reports_dir: "./output/reports"
+  dpi: 300
