@@ -3,7 +3,7 @@
 [![IEEE Conference Architecture](https://img.shields.io/badge/Architecture-IEEE%20Research-blue.svg)](https://github.com/Yowan-Sharma/BreastCancer)
 [![Python 3.12](https://img.shields.io/badge/Python-3.12-green.svg)](https://www.python.org/)
 [![PyTorch](https://img.shields.io/badge/PyTorch-2.0%2B-EE4C2C.svg)](https://pytorch.org/)
-[![LightGBM](https://img.shields.io/badge/LightGBM-3.3%2B-ff69b4.svg)](https://lightgbm.readthedocs.io/)
+[![scikit-learn](https://img.shields.io/badge/scikit--learn-1.4%2B-F7931E.svg)](https://scikit-learn.org/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
 > **Official IEEE Research Repository**  
@@ -13,32 +13,70 @@
 
 ## 📌 Project Overview & Clinical Objective
 
-Metastatic relapse is the primary cause of breast cancer mortality. While conventional machine learning models map gene expression profiles directly to organ labels as a black-box classification task, they fail to reflect the underlying biological mechanisms—such as organotropic seed-and-soil interaction, pathway activation, or immune microenvironment state.
+Metastatic relapse is the primary cause of mortality in breast cancer patients. Conventional machine learning approaches map gene expression profiles directly to organ labels as a black-box classification task. However, they fail to reflect underlying organotropic biology—such as seed-and-soil interactions, pathway activation patterns, or immune microenvironment states.
 
-This project implements a **Clinically Guided, Biology-Driven Framework** that:
-1. **Parses & Harmonises** multi-dimensional genomic profiles (771 genes) and clinical metadata (menopausal status, sex, relapse timing).
-2. **Extracts Biological Pathway Signatures** (ER/PR crosstalk, HER2 amplicons, immune cytolytic scores, proliferation, EMT invasion).
-3. **Learns Latent Biological States** using PyTorch Autoencoders across 6 key cancer dimensions (*Hormonal Signalling*, *Cell-Cycle Activity*, *Immune Activity*, *EMT/Invasion*, *Proliferation*, *Metastatic Aggressiveness*).
-4. **Models Cross-Gene Interactions** via Multi-Head Self-Attention networks.
-5. **Estimates Organ-Specific Metastatic Propensities** (`Brain`, `Bone`, `Liver`, `Lung/Pleura`, `Lymph Node`, `Other`).
-6. **Selection & Optimization** via an **Automated Model Selection and Optimization Engine (AMSOE)** ranking candidate classifiers (`LightGBM`, `ExtraTrees`, `XGBoost`, `HistGradientBoosting`, `SVM`) by **Macro F1-Score**.
-7. **Calibrates Probability Uncertainty** via Isotonic Regression / Platt Scaling (RCE Engine).
-8. **Renders Patient-Specific Clinical Interpretations** using SHAP attributions and natural language narratives (ECIE Engine).
+This repository provides an end-to-end **Clinically Guided, Biology-Driven Framework** that:
+1. **Parses & Harmonises** genomic profiles ($771$ genes) and clinical metadata ($22$ channels / $12$ core clinical parameters) from GEO dataset **GSE175692**.
+2. **Extracts Biological Pathway Signatures (BSEE)** (*ER/PR Pathway, HER2 Amplicons, Proliferation Index, Immune Cytolytic Score, EMT/Invasion, DNA Repair, ER x HER2 Crosstalk*).
+3. **Learns Latent Biological States (CBRE)** using a PyTorch Supervised Autoencoder across $6$ key cancer dimensions (*Hormonal Signalling*, *Cell-Cycle Activity*, *Immune Activity*, *EMT/Invasion*, *Proliferation*, *Metastatic Aggressiveness*).
+4. **Models Cross-Gene Interactions (CGILE)** via Multi-Head Self-Attention networks.
+5. **Estimates Organ-Specific Metastatic Propensities (MPE)** across $6$ consolidated target classes (`Bone`, `Liver`, `Lung/Pleura`, `Brain`, `Lymph Node`, `Other`).
+6. **Optimizes Candidate Models (AMSOE)** using Stratified 5-Fold Cross-Validation evaluated strictly on **Macro F1-Score**.
+7. **Calibrates Prediction Uncertainty (RCE)** via Isotonic Regression to minimize Expected Calibration Error (ECE) and Brier Score.
+8. **Renders Patient-Specific Explanations (ECIE)** using global/local SHAP attributions and natural language clinical reasoning narratives.
 
 ---
 
-## 🛠️ Technology Stack & Library Justification
+## 📊 Dataset Characterization & Target Class Formulation
 
-| Technology / Library | Role in Framework | Why & How It Is Used |
-| :--- | :--- | :--- |
-| **Python 3.12** | Core Programming Language | Provides a robust scientific ecosystem for deep learning and genomic analytics. |
-| **PyTorch (`torch`)** | Deep Learning Engine | Powers **Module 3 (CBRE)** Variational Autoencoder for biological state representation and **Module 4 (CGILE)** Multi-Head Self-Attention networks. |
-| **LightGBM & XGBoost** | Gradient Boosted Decision Trees | Serves as candidate classifiers in **Module 6 (AMSOE)**, providing non-linear split boundaries optimized for tabular biological signatures. |
-| **scikit-learn** | Machine Learning & Calibration | Used for `ExtraTreesClassifier`, `HistGradientBoosting`, `SVC (RBF)`, Z-score standardization, KNN imputation, `StratifiedKFold`, and `CalibratedClassifierCV`. |
-| **SHAP (`shap`)** | Explainability Engine | Computes global and local feature importance attributions in **Module 8 (ECIE)** to generate clinically interpretable feature rankings. |
-| **Pandas & NumPy** | Data Wrangling & Linear Algebra | Ingests matrix files, handles gene set aggregations, and performs matrix operations. |
-| **Matplotlib & Seaborn** | Publication Visualization | Renders high-resolution **300 DPI** figures (`confusion_matrix.png`, `calibration_curves.png`, `classifier_comparison.png`, `ablation_results.png`, `train_vs_val_accuracy_curves.png`). |
-| **pytest** | Automated Unit Testing | Ensures test coverage across all dataset loaders, biomarker calculators, PyTorch forward passes, and calibration routines. |
+### 1. Data Source & Experimental Platform (Section 3.1)
+- **Primary GEO Accession:** [`GSE175692`](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE175692)
+- **Primary Ingested File:** [`data/geo/GSE175692_series_matrix.txt`](file:///Users/yowansharma/Desktop/BreastCancer/data/geo/GSE175692_series_matrix.txt)
+- **Sample Cohort Size:** $N = 184$ metastatic breast cancer patient tissue biopsies.
+- **Genomic Dimensions:** $771$ cancer-relevant gene expression channels measured via the **GPL30206** platform (*NanoString nCounter Human Cancer Reference Plus Panel*).
+- **Principal Investigators / Institution:** Aleix Prat et al. / Fara Brasó-Maristany et al., *Translational Genomics and Targeted Therapies in Solid Tumors Lab, Medical Oncology Department, Hospital Clínic de Barcelona / IDIBAPS, Spain* (*PubMed ID: [34051058](https://pubmed.ncbi.nlm.nih.gov/34051058/)*).
+
+### 2. Clinical Metadata & Demographics Breakdown ($N=184$)
+
+| Clinical Parameter | Parameter Categories | Cohort Count ($N$) | Percentage (%) |
+| :--- | :--- | :---: | :---: |
+| **Patient Sex** | Female | 183 | 99.46% |
+| | Male | 1 | 0.54% |
+| **Menopausal Status** | Postmenopausal | 103 | 55.98% |
+| | Premenopausal | 70 | 38.04% |
+| | Unknown / NA | 11 | 5.98% |
+| **Relapse Timing** | Relapsed Metastasis | 152 | 82.61% |
+| | *De Novo* Metastasis | 29 | 15.76% |
+| | Unknown | 3 | 1.63% |
+| **IHC Receptor Subtype** | HR+/HER2- | 100 | 54.35% |
+| | Triple-Negative Breast Cancer (TNBC) | 53 | 28.80% |
+| | HER2+ | 17 | 9.24% |
+| | Unknown / N/A | 14 | 7.61% |
+
+### 3. Target Class Consolidation Logic (Section 3.2)
+Raw GEO series matrix annotations record tissue biopsies across **11 distinct organ sites** (`Bone`, `Liver`, `Lung`, `Pleura`, `Brain`, `Lymph node`, `Skin`, `Ovary`, `Muscle`, `Peritoneum`, `Breast`). To build a machine learning objective without class collapse, raw sites are mapped into **6 consolidated IEEE target organ classes**:
+
+| Consolidated Target Class | Sample Count ($N$) | Proportion (%) | Raw Organ Biopsy Sites Included |
+| :--- | :---: | :---: | :--- |
+| **`Other`** | 59 | 32.07% | Skin ($17$), Local Breast Recurrence ($15$), Ovary ($3$), Muscle ($2$), Peritoneum ($2$), Miscellaneous ($20$) |
+| **`Bone`** | 33 | 17.93% | Skeletal bone lesion biopsies ($33$) |
+| **`Liver`** | 31 | 16.85% | Hepatic visceral metastases ($31$) |
+| **`Lung/Pleura`** | 23 | 12.50% | Pulmonary parenchymal tissue ($13$) + Pleural cavity biopsies ($10$) |
+| **`Brain`** | 22 | 11.96% | Central Nervous System (CNS) brain tissue ($22$) |
+| **`Lymph Node`** | 16 | 8.70% | Distant and locoregional lymph node biopsies ($16$) |
+| **Total** | **184** | **100.00%** | **Primary GSE175692 Dataset** |
+
+**Consolidation Rationale:**
+1. **Sparsity & Stratification Integrity:** Rare organ sites (*Ovary: 3, Muscle: 2, Peritoneum: 2*) lack sufficient samples for 5-fold cross-validation. Grouping them into **`Other`** prevents zero-recall failure modes and gradient instability.
+2. **Anatomical Continuity (`Lung/Pleura`):** Pulmonary parenchymal metastases (`Lung`) and malignant pleural effusions (`Pleura`) frequently co-occur and share microenvironmental seeding mechanisms, justifying a unified class.
+
+### 4. Class Imbalance Analysis (Section 3.3)
+- **Class Range:** Ranging from **16 samples** (`Lymph Node`, $8.70\%$) to **59 samples** (`Other`, $32.07\%$).
+- **Imbalance Ratio:** **3.69 : 1**.
+- **Explicit Limitation Handling:** Explicitly documented as a dataset limitation, driving the selection of:
+  - Strict **Stratified 80/20 Cohort Splits** ($N=147$ train / $N=37$ holdout test).
+  - **Macro F1-Score** as the primary decision metric to avoid majority-class bias.
+  - **Isotonic Probability Calibration (RCE)** to optimize probability thresholds.
 
 ---
 
@@ -46,86 +84,65 @@ This project implements a **Clinically Guided, Biology-Driven Framework** that:
 
 ```text
 Gene Expression Matrix (771 Genes) + Clinical Metadata (184 Samples)
-                               │
-                               ▼
+                              │
+                              ▼
    [Module 1] Data Quality & Harmonisation Engine
    (Distribution Check -> Log2(x+1) -> Variance Filter -> Z-Score Normalization)
-                               │
-                               ▼
+                              │
+                              ▼
    [Module 2] Biological Signature Extraction Engine (BSEE)
    (ER/PR Pathway, HER2 Amplicons, Proliferation Index, Cytolytic Score, EMT)
-                               │
-                               ▼
+                              │
+                              ▼
    [Module 3] Cancer Biology Representation Engine (CBRE)
    (PyTorch 200-Epoch Autoencoder -> 6 Latent Biological States)
-                               │
-                               ▼
+                              │
+                              ▼
    [Module 4] Cross-Gene Interaction Learning Engine (CGILE)
    (PyTorch Multi-Head Self-Attention Interaction Embeddings)
-                               │
-                               ▼
+                              │
+                              ▼
    [Module 5] Metastatic Propensity Engine (MPE)
    (Continuous Organ Risk Scoring: Brain, Bone, Liver, Lung/Pleura, Lymph Node, Other)
-                               │
-                               ▼
+                              │
+                              ▼
    [Module 6] Automated Model Selection & Optimization Engine (AMSOE)
-   (Cross-Validation Evaluation across LightGBM, ExtraTrees, XGBoost, HistGB, SVM)
-                               │
-                               ▼
+   (Cross-Validation Evaluation across Logistic Regression, MLP, XGBoost, ExtraTrees, HistGB, RF, LightGBM)
+                              │
+                              ▼
    [Module 7] Reliability & Calibration Engine (RCE)
    (Isotonic Probability Calibration, Expected Calibration Error (ECE), Brier Score)
-                               │
-                               ▼
+                              │
+                              ▼
    [Module 8] Explainability & Clinical Interpretation Engine (ECIE)
    (SHAP Feature Attributions + Natural Language Clinical Reasoning Generation)
-                               │
-                               ▼
+                              │
+                              ▼
              Final Organ-Specific Metastasis Prediction
 ```
 
 ---
 
-## 📊 Dataset Ingestion & Target Class Consolidation
-
-### Primary Dataset: GEO GSE175692
-- **Source:** NCBI GEO Accession [`GSE175692`](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE175692)
-- **File Ingested:** [`GSE175692_series_matrix.txt`](file:///Users/yowansharma/Desktop/BreastCancer/GSE175692_series_matrix.txt)
-- **Sample Size:** 184 metastatic breast cancer patient profiles.
-- **Genomic Dimensions:** 771 cancer-related gene expression channels.
-- **Clinical Variables:** Age, sex, menopausal status (*premenopausal*, *postmenopausal*), relapse timing (*de novo* vs *relapsed*).
-
-### Standardized Target Organ Classes (6 IEEE Groups)
-To resolve extreme target class sparsity in rare organ sites, organs are mapped into **6 standardized target categories**:
-1. **`Brain`** (22 samples)
-2. **`Bone`** (33 samples)
-3. **`Liver`** (31 samples)
-4. **`Lung/Pleura`** (23 samples)
-5. **`Lymph Node`** (16 samples)
-6. **`Other`** (59 samples — *Skin, Ovary, Muscle, Peritoneum, Breast merged as per IEEE specification*)
-
----
-
 ## 🏆 Empirical Results & Benchmark Comparisons
 
-### 1. AMSOE Candidate Classifier Ranking Table
-Evaluated across Stratified 5-Fold Cross-Validation using **Macro F1-Score** as the primary decision metric:
+### 1. AMSOE Candidate Classifier Ranking (Train Split 5-Fold CV $N=147$)
 
-| Rank | Candidate Classifier | CV Macro F1-Score | Weighted F1-Score | Stratified Accuracy | Status |
+| Rank | Candidate Classifier | Train CV Macro F1 | Train CV Weighted F1 | Train CV Accuracy | Status |
 | :---: | :--- | :---: | :---: | :---: | :---: |
-| 🥇 **1** | **Logistic Regression** | **`0.7818`** | **`0.7886`** | **`78.91%`** | **Top Committee Model** |
-| 🥈 **2** | **MLP Neural Net** | **`0.7161`** | **`0.7445`** | **`74.83%`** | **Top Committee Model** |
-| 🥉 **3** | **XGBoost** | **`0.6800`** | **`0.7177`** | **`73.47%`** | **Top Committee Model** |
+| 🥇 **1** | **Logistic Regression** | **`0.7818`** | **`0.7886`** | **`78.91%`** | **Top Model** |
+| 🥈 **2** | **MLP Neural Net** | **`0.7161`** | **`0.7445`** | **`74.83%`** | Candidate Classifier |
+| 🥉 **3** | **XGBoost** | **`0.6800`** | **`0.7177`** | **`73.47%`** | Candidate Classifier |
 | 4 | **ExtraTrees** | **`0.6637`** | **`0.7083`** | **`73.47%`** | Candidate Classifier |
 | 5 | **HistGradientBoosting** | **`0.6550`** | **`0.6973`** | **`71.43%`** | Candidate Classifier |
 | 6 | **Random Forest** | **`0.5893`** | **`0.6641`** | **`71.43%`** | Candidate Classifier |
 | 7 | **LightGBM** | **`0.5703`** | **`0.6080`** | **`61.90%`** | Candidate Classifier |
 
-### 2. Reliability & Calibration Metrics (RCE Engine)
+### 2. Reliability & Calibration Performance (RCE Engine)
 - **Mean Brier Score:** **`0.0813`**
 - **Expected Calibration Error (ECE):** **`0.0823`**
 
-### 3. IEEE Ablation Study Quantitative Results
-| Experiment | Pipeline Configuration | Macro F1-Score | Stratified Accuracy | Performance Impact |
+### 3. Quantitative IEEE Ablation Study Results
+| Experiment | Pipeline Configuration | Train CV Macro F1 | Train CV Accuracy | Performance Impact |
 | :---: | :--- | :---: | :---: | :--- |
 | **Full System** | **Full Biology Framework (Modules 1–8)** | **`0.7818`** | **`78.91%`** | **Optimal Baseline** |
 | **Ablation 1** | **w/o BSEE (No Signature Extraction)** | **`0.7887`** | **`80.27%`** | Signature ablation baseline |
@@ -135,12 +152,38 @@ Evaluated across Stratified 5-Fold Cross-Validation using **Macro F1-Score** as 
 
 ---
 
+## 📸 Publication Deliverables & High-Res Figures
+
+All publication figures are exported in **dual 300 DPI PNG** and **Vector PDF** formats inside [`paper_figures/`](file:///Users/yowansharma/Desktop/BreastCancer/paper_figures/) and [`output/figures/`](file:///Users/yowansharma/Desktop/BreastCancer/output/figures/):
+
+| Figure Index | Figure Name | Artifact Files | Description |
+| :---: | :--- | :--- | :--- |
+| **Fig 1** | System Architecture | `fig1_system_architecture.png` / `.pdf` | End-to-end 8-module biology framework architecture diagram. |
+| **Fig 2** | Target Class & Split | `fig2_cohort_class_distribution.png` / `.pdf` | Class distribution bar chart & 80/20 stratified split donut chart. |
+| **Fig 3** | Benchmark Comparison | `fig3_classifier_benchmark_comparison.png` / `.pdf` | Multi-metric horizontal bar chart ranking all candidate models. |
+| **Fig 4** | Organ Recall Heatmap | `fig4_organ_recall_heatmap.png` / `.pdf` | Per-organ sensitivity breakdown across all benchmarked models. |
+| **Fig 5** | Latent Separability | `fig5_latent_space_separability.png` / `.pdf` | CBRE PCA 2D projection & CGILE t-SNE interaction space embedding. |
+| **Fig 6** | Calibration & Reliability | `fig6_calibration_reliability.png` / `.pdf` | RCE reliability diagram (calibration curves) & confidence histogram. |
+| **Fig 7** | ROC & PR Curves | `fig7_roc_and_pr_curves.png` / `.pdf` | Multi-class One-vs-Rest Receiver Operating & Precision-Recall curves. |
+| **Fig 8** | Ablation Study Impact | `fig8_ablation_study_impact.png` / `.pdf` | Quantitative impact bar chart across module removal experiments. |
+| **Fig 9** | SHAP Explainability | `fig9_shap_global_explainability.png` / `.pdf` | Top 15 biological features ranked by global mean absolute SHAP value. |
+| **Fig 10** | Confusion Matrices | `fig10_confusion_matrices.png` / `.pdf` | Holdout test set raw counts and row-normalized sensitivity matrices. |
+| **Fig 11** | Error Analysis | `fig11_error_and_failure_analysis.png` / `.pdf` | Confidence boxplots (Correct vs Errors) & per-organ error counts. |
+| **Fig 12** | Learning Curves | `fig12_train_vs_val_accuracy.png` / `.pdf` | 200-Epoch training vs validation accuracy and reconstruction loss curves. |
+| **Fig 13** | Correlation Matrix | `fig13_feature_correlation_matrix.png` / `.pdf` | Pearson correlation matrix across BSEE signatures & CBRE latent states. |
+| **Fig 14** | Cohort Infographic | `fig14_patient_cohort_infographic.png` / `.pdf` | Demographic & clinical summary infographic (Sex, Menopause, Relapse, IHC). |
+
+---
+
 ## 📂 Repository File Structure
 
 ```
 BreastCancer/
 ├── config/
 │   └── config.yaml                     # Central configuration for data, models, & hyperparameters
+├── data/
+│   └── geo/
+│       └── GSE175692_series_matrix.txt # Direct GEO dataset series matrix file
 ├── src/
 │   ├── __init__.py
 │   ├── data/
@@ -148,7 +191,8 @@ BreastCancer/
 │   │   ├── gse175692_parser.py         # Direct text parser for GSE175692_series_matrix.txt
 │   │   └── harmonizer.py               # Module 1: Data Quality & Harmonisation Engine
 │   ├── knowledge/
-│   │   └── bsee.py                     # Module 2: Biological Signature Extraction Engine
+│   │   ├── bsee.py                     # Module 2: Biological Signature Extraction Engine
+│   │   └── clinical_integration.py     # Clinical metadata harmonization helper
 │   ├── models/
 │   │   ├── cbre.py                     # Module 3: Cancer Biology Representation Engine (PyTorch Autoencoder)
 │   │   ├── cgile.py                    # Module 4: Cross-Gene Interaction Learning Engine (PyTorch Self-Attention)
@@ -158,15 +202,21 @@ BreastCancer/
 │   └── explainability/
 │       └── ecie.py                     # Module 8: Explainability & Clinical Interpretation Engine
 ├── pipeline/
-│   ├── train_ieee_pipeline.py          # Primary training, 5-Fold CV, and CSV dataset export runner
+│   ├── train_ieee_pipeline.py          # Primary end-to-end training and dataset export runner
 │   ├── run_ieee_ablation.py            # IEEE Specific Ablation Study runner
 │   └── evaluate_ieee.py                # High-res 300 DPI plot exporter & report builder
+├── paper_figures/                      # 14 Publication-grade 300 DPI PNG & Vector PDF plots (Fig 1 to 14)
 ├── output/
-│   ├── figures/                        # High-resolution 300 DPI publication plots
+│   ├── figures/                        # Pipeline generated evaluation plots
 │   ├── reports/                        # Automated Markdown research evaluation reports
 │   └── data/                           # Exported preprocessed CSV feature & target matrices
+├── scripts/
+│   ├── generate_paper_figures.py       # Master publication figure generator script (Figures 1 to 14)
+│   ├── run_classifier_benchmark.py     # Classifier benchmark runner
+│   ├── run_error_analysis.py           # Error analysis runner
+│   └── verify_metrics.py               # Metric verification script
 ├── tests/                              # Pytest automated unit test suite (16 tests)
-├── cli.py                              # Command Line Interface entry point
+├── cli.py                              # Central Command Line Interface entry point
 ├── requirements.txt                    # Python dependencies
 └── README.md                           # Project documentation
 ```
@@ -175,7 +225,7 @@ BreastCancer/
 
 ## 🚀 Execution & Usage Guide
 
-### 1. Installation & Environment Setup
+### 1. Environment Setup & Installation
 Clone the repository and install the dependencies:
 ```bash
 git clone https://github.com/Yowan-Sharma/BreastCancer.git
@@ -183,44 +233,31 @@ cd BreastCancer
 pip install -r requirements.txt
 ```
 
-### 2. Run the Unit Test Suite
-To verify all dataset parsers, PyTorch forward passes, and calibration modules:
+### 2. Run the Automated Test Suite
+Verify data parsers, biomarker extractions, PyTorch forward passes, and calibration modules:
 ```bash
 pytest tests/
 ```
 
-### 3. Run the End-to-End IEEE Pipeline
-To execute full pre-processing, 200-epoch representation training, candidate model benchmark search, probability calibration, ablation experiments, and refresh all 300 DPI figures:
+### 3. Execute the Full IEEE Framework Pipeline
+Run data harmonisation, 200-epoch representation training, candidate model benchmark search, probability calibration, ablation experiments, and report generation:
 ```bash
 python cli.py train
 ```
 
----
-
-## 📄 Publication Deliverables
-
-- **IEEE Research Report:** [`output/reports/IEEE_EVALUATION_REPORT.md`](file:///Users/yowansharma/Desktop/BreastCancer/output/reports/IEEE_EVALUATION_REPORT.md)
-- **Exported Preprocessed Datasets:**
-  - [`output/data/preprocessed_targets.csv`](file:///Users/yowansharma/Desktop/BreastCancer/output/data/preprocessed_targets.csv)
-  - [`output/data/extracted_biological_signatures.csv`](file:///Users/yowansharma/Desktop/BreastCancer/output/data/extracted_biological_signatures.csv)
-  - [`output/data/preprocessed_features_matrix.csv`](file:///Users/yowansharma/Desktop/BreastCancer/output/data/preprocessed_features_matrix.csv)
-  - [`output/data/full_combined_representation_matrix.csv`](file:///Users/yowansharma/Desktop/BreastCancer/output/data/full_combined_representation_matrix.csv)
-- **High-Res 300 DPI Publication Figures (`output/figures/` & `paper_figures/`):**
-  - `train_vs_val_accuracy_curves.png`
-  - `classifier_comparison.png`
-  - `ablation_results.png`
-  - `calibration_curves.png`
-  - `feature_importances.png`
-  - `confusion_matrix.png`
-  - `feature_correlation_matrix.png` / `fig13_feature_correlation_matrix.png`
+### 4. Regenerate Publication Figures (300 DPI & PDF)
+Generate all 14 publication-grade figures in dual PNG and PDF formats:
+```bash
+python scripts/generate_paper_figures.py
+```
 
 ---
 
-## 📜 License & Citation
+## 📜 Citation & License
 
-Distributed under the MIT License. See `LICENSE` for details.
+Distributed under the **MIT License**. See `LICENSE` for details.
 
-If you use this framework in your research, please cite:
+If you use this framework or dataset formulation in your research, please cite:
 ```bibtex
 @inproceedings{sharma2026biology,
   title={Biology-Driven Explainable AI Framework for Organ-Specific Breast Cancer Metastasis Prediction},
