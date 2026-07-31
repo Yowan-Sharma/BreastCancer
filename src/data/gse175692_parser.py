@@ -13,7 +13,21 @@ class GSE175692SeriesMatrixParser:
     - Clinical metadata (organ site, sex, menopausal status, de novo/relapsed)
     """
 
-    def __init__(self, matrix_path: str = "/Users/yowansharma/Desktop/BreastCancer/GSE175692_series_matrix.txt"):
+    def __init__(self, matrix_path: str = None):
+        if matrix_path is None:
+            # Check default path locations
+            possible_paths = [
+                os.path.abspath("./data/geo/GSE175692_series_matrix.txt"),
+                os.path.abspath("./GSE175692_series_matrix.txt"),
+                "/Users/yowansharma/Desktop/BreastCancer/data/geo/GSE175692_series_matrix.txt",
+                "/Users/yowansharma/Desktop/BreastCancer/GSE175692_series_matrix.txt"
+            ]
+            for p in possible_paths:
+                if os.path.exists(p):
+                    matrix_path = p
+                    break
+            if matrix_path is None:
+                matrix_path = os.path.abspath("./data/geo/GSE175692_series_matrix.txt")
         self.matrix_path = matrix_path
 
     def parse(self) -> UnifiedPatientDataset:
@@ -92,8 +106,18 @@ class GSE175692SeriesMatrixParser:
         raw_organs = df_meta["organ"] if "organ" in df_meta.columns else pd.Series(["Other"] * n_samples, index=sample_ids)
         target_organ = raw_organs.apply(self._standardize_ieee_organ_name)
 
-        # Combine clinical metadata + gene expression features
-        features = pd.concat([df_meta, df_expr], axis=1)
+        # Milestone 1: Remove Target & Outcome Leakage Columns from Clinical Metadata
+        target_leakage_cols = [
+            "organ",
+            "site of metastatic biopsy",
+            "metastatic spread",
+            "number of metastatic sites",
+            "os (months) since dxmet"
+        ]
+        df_meta_clean = df_meta.drop(columns=[c for c in target_leakage_cols if c in df_meta.columns])
+
+        # Combine clean clinical metadata + gene expression features
+        features = pd.concat([df_meta_clean, df_expr], axis=1)
 
         return UnifiedPatientDataset(
             dataset_name="GEO GSE175692 (771 Genes)",

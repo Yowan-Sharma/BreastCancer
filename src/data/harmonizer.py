@@ -30,8 +30,11 @@ class DataHarmonisationEngine:
         self.categorical_cols: List[str] = []
         self.is_fitted: bool = False
 
-    def fit_transform(self, dataset: UnifiedPatientDataset) -> Tuple[np.ndarray, np.ndarray, Dict]:
-        df = dataset.features.copy()
+    def fit_transform_features(self, features_df: pd.DataFrame, y_array: np.ndarray = None) -> Tuple[np.ndarray, np.ndarray, Dict]:
+        """
+        Fits harmonizer exclusively on training feature DataFrame and transforms it.
+        """
+        df = features_df.copy()
 
         # Step 1: Separate metadata vs gene expression
         self.categorical_cols = df.select_dtypes(exclude=[np.number]).columns.tolist()
@@ -39,6 +42,7 @@ class DataHarmonisationEngine:
 
         # Step 2: Distribution check & conditional log2 transformation for gene expression
         df_num = df[self.numeric_cols].copy()
+        is_raw_counts = False
         if len(df_num) > 0:
             min_val = df_num.min().min()
             max_val = df_num.max().max()
@@ -62,30 +66,38 @@ class DataHarmonisationEngine:
             X_cat_encoded = np.empty((len(df), 0))
 
         X_harmonized = np.hstack([X_num_scaled, X_cat_encoded])
-        y = dataset.target_organ.values if dataset.target_organ is not None else np.array(["Other"] * len(df))
+        y = y_array if y_array is not None else np.array(["Other"] * len(df))
 
         quality_report = {
-            "dataset_name": dataset.dataset_name,
             "total_samples": len(df),
             "original_numeric_features": len(self.numeric_cols),
             "retained_after_variance_filter": X_num_filtered.shape[1],
             "total_harmonized_features": X_harmonized.shape[1],
-            "is_raw_counts_detected": bool(is_raw_counts) if len(df_num) > 0 else False
+            "is_raw_counts_detected": bool(is_raw_counts)
         }
 
         self.is_fitted = True
         return X_harmonized, y, quality_report
 
-    def transform(self, dataset: UnifiedPatientDataset) -> Tuple[np.ndarray, np.ndarray]:
+    def transform_features(self, features_df: pd.DataFrame, y_array: np.ndarray = None) -> Tuple[np.ndarray, np.ndarray]:
+        """
+        Transforms test or validation feature DataFrame using pre-fitted training transformers.
+        """
         if not self.is_fitted:
-            raise RuntimeError("DataHarmonisationEngine must be fitted before calling transform.")
+            raise RuntimeError("DataHarmonisationEngine must be fitted on training data before calling transform.")
 
-        df = dataset.features.copy()
+        df = features_df.copy()
         
         # Process numeric
         existing_num = [c for c in self.numeric_cols if c in df.columns]
         df_num = df[existing_num] if len(existing_num) == len(self.numeric_cols) else df.reindex(columns=self.numeric_cols, fill_value=0.0)
         
+        if len(df_num) > 0 and self.numeric_cols:
+            min_val = df_num.min().min()
+            max_val = df_num.max().max()
+            if (min_val >= 0) and (max_val > 50):
+                df_num = np.log2(df_num + 1.0)
+
         X_num_imputed = self.num_imputer.transform(df_num)
         X_num_filtered = self.var_filter.transform(X_num_imputed)
         X_num_scaled = self.num_scaler.transform(X_num_filtered)
@@ -100,5 +112,13 @@ class DataHarmonisationEngine:
             X_cat_encoded = np.empty((len(df), 0))
 
         X_harmonized = np.hstack([X_num_scaled, X_cat_encoded])
-        y = dataset.target_organ.values if dataset.target_organ is not None else np.array(["Other"] * len(df))
+        y = y_array if y_array is not None else np.array(["Other"] * len(df))
         return X_harmonized, y
+
+    def fit_transform(self, dataset: UnifiedPatientDataset) -> Tuple[np.ndarray, np.ndarray, Dict]:
+        y = dataset.target_organ.values if dataset.target_organ is not None else None
+        return self.fit_transform_features(dataset.features, y)
+
+    def transform(self, dataset: UnifiedPatientDataset) -> Tuple[np.ndarray, np.ndarray]:
+        y = dataset.target_organ.values if dataset.target_organ is not None else None
+        return self.transform_features(dataset.features, y)

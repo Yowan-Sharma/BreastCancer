@@ -22,7 +22,7 @@ def test_amsoe_classifier_comparison():
     X = np.random.randn(60, 20)
     y = np.random.choice(["Brain", "Bone", "Liver", "Lung/Pleura", "Lymph Node", "Other"], 60)
     
-    amsoe = AutomatedModelSelectionOptimizationEngine(cv_folds=2, n_iter_search=2)
+    amsoe = AutomatedModelSelectionOptimizationEngine(cv_folds=2)
     amsoe.fit(X, y)
     
     assert amsoe.best_model_name is not None

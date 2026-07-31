@@ -1,0 +1,5 @@
+Failure_Mode,Error_Count,Percentage,Description
+Rare Class Imbalance & Fallback Attractor,9,75.0,Model defaults to 'Other' class due to sample size or ambiguous profile
+Rare Class Imbalance,1,8.333333333333332,Rare class training imbalance
+Shared Biological Profile Overlap,1,8.333333333333332,Rare class training imbalance
+Low Prediction Confidence,1,8.333333333333332,High uncertainty prediction (<70%)

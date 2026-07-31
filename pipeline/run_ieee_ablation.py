@@ -52,37 +52,54 @@ def run_ieee_ablation_study(
     records = []
     skf = StratifiedKFold(n_splits=3, shuffle=True, random_state=42)
 
+    data_out_dir = "./output/data"
+    import os
+    os.makedirs(data_out_dir, exist_ok=True)
+
     for exp in experiments:
         X_exp = exp["Features"]
-        macro_f1s = []
-        accuracies = []
+        oof_preds = np.empty(len(y), dtype=object)
 
         for train_idx, val_idx in skf.split(X_exp, y):
             X_tr, y_tr = X_exp[train_idx], y[train_idx]
             X_va, y_va = X_exp[val_idx], y[val_idx]
 
-            clf = ExtraTreesClassifier(n_estimators=50, random_state=42)
-            clf.fit(X_tr, y_tr)
-            y_pred = clf.predict(X_va)
+            try:
+                from imblearn.over_sampling import SMOTE
+                min_samples = min(pd.Series(y_tr).value_counts().values)
+                k_nn = max(1, min(3, min_samples - 1))
+                smote = SMOTE(random_state=42, k_neighbors=k_nn)
+                X_tr_fit, y_tr_fit = smote.fit_resample(X_tr, y_tr)
+            except Exception:
+                X_tr_fit, y_tr_fit = X_tr, y_tr
 
-            f1_mac = f1_score(y_va, y_pred, average="macro", zero_division=0)
-            acc = accuracy_score(y_va, y_pred)
+            from sklearn.linear_model import LogisticRegression
+            clf = LogisticRegression(max_iter=500, class_weight="balanced", random_state=42)
+            clf.fit(X_tr_fit, y_tr_fit)
+            oof_preds[val_idx] = clf.predict(X_va)
 
-            macro_f1s.append(f1_mac)
-            accuracies.append(acc)
+        mean_f1 = float(f1_score(y, oof_preds, average="macro", zero_division=0))
+        mean_acc = float(accuracy_score(y, oof_preds))
+        weighted_f1 = float(f1_score(y, oof_preds, average="weighted", zero_division=0))
 
-        mean_f1 = float(np.mean(macro_f1s))
-        mean_acc = float(np.mean(accuracies))
+        # Save Ablation Predictions CSV
+        exp_name_clean = exp['Experiment'].replace(' ', '_').lower()
+        df_abl_pred = pd.DataFrame({
+            "True_Label": y,
+            "Predicted_Label": oof_preds
+        })
+        df_abl_pred.to_csv(os.path.join(data_out_dir, f"ablation_{exp_name_clean}_predictions.csv"), index=False)
 
         records.append({
             "Experiment": exp["Experiment"],
             "Configuration": exp["Configuration"],
             "Macro_F1": mean_f1,
+            "Weighted_F1": weighted_f1,
             "Accuracy": mean_acc,
             "Impact": exp["Impact"]
         })
 
-        print(f"  > [{exp['Experiment']}] {exp['Configuration']}: Macro F1 = {mean_f1:.4f} | Acc = {mean_acc*100:.2f}%")
+        print(f"  > [{exp['Experiment']}] {exp['Configuration']}: OOF Macro F1 = {mean_f1:.4f} | OOF Acc = {mean_acc*100:.2f}% | Weighted F1 = {weighted_f1:.4f}")
 
     df_ablation = pd.DataFrame(records)
     return df_ablation

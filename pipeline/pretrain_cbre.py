@@ -33,7 +33,7 @@ def run_cbre_pretraining(harmonizer: DataHarmonisationEngine, config_path: str =
         epochs=config["cbre"]["epochs"],
         batch_size=config["cbre"]["batch_size"]
     )
-    history = cbre.pretrain(X_tcga)
+    history = cbre.fit(X_tcga)
     print(f"CBRE Pre-training complete. Loss: {history['initial_loss']:.4f} -> {history['final_loss']:.4f}")
 
     return cbre

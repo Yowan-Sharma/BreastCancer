@@ -1,0 +1,148 @@
+True_Label,Predicted_Label
+Liver,Liver
+Brain,Brain
+Lung/Pleura,Lung/Pleura
+Lung/Pleura,Lung/Pleura
+Bone,Bone
+Bone,Bone
+Brain,Brain
+Bone,Bone
+Liver,Liver
+Lymph Node,Lymph Node
+Liver,Liver
+Other,Other
+Liver,Lymph Node
+Bone,Bone
+Bone,Bone
+Liver,Liver
+Liver,Liver
+Brain,Brain
+Bone,Bone
+Other,Lung/Pleura
+Other,Other
+Other,Other
+Lung/Pleura,Other
+Lymph Node,Other
+Other,Other
+Bone,Bone
+Bone,Bone
+Bone,Bone
+Other,Other
+Lung/Pleura,Brain
+Liver,Liver
+Brain,Brain
+Liver,Liver
+Lung/Pleura,Other
+Other,Other
+Lung/Pleura,Lung/Pleura
+Liver,Liver
+Other,Other
+Lymph Node,Lymph Node
+Bone,Bone
+Lymph Node,Other
+Brain,Brain
+Bone,Bone
+Other,Other
+Liver,Liver
+Lymph Node,Other
+Bone,Bone
+Lung/Pleura,Lymph Node
+Bone,Bone
+Brain,Brain
+Brain,Brain
+Other,Other
+Brain,Brain
+Bone,Lung/Pleura
+Liver,Liver
+Bone,Other
+Liver,Liver
+Other,Lymph Node
+Other,Other
+Lymph Node,Lymph Node
+Liver,Liver
+Bone,Bone
+Other,Lung/Pleura
+Brain,Brain
+Brain,Brain
+Other,Other
+Lung/Pleura,Lung/Pleura
+Lung/Pleura,Lung/Pleura
+Liver,Liver
+Lymph Node,Lymph Node
+Brain,Brain
+Lung/Pleura,Other
+Bone,Other
+Other,Other
+Lung/Pleura,Lymph Node
+Other,Other
+Lung/Pleura,Lung/Pleura
+Bone,Bone
+Bone,Bone
+Other,Other
+Liver,Liver
+Other,Other
+Brain,Brain
+Bone,Bone
+Other,Other
+Other,Lung/Pleura
+Liver,Liver
+Liver,Liver
+Lymph Node,Lymph Node
+Lung/Pleura,Other
+Other,Bone
+Lymph Node,Lymph Node
+Other,Other
+Liver,Liver
+Other,Other
+Bone,Bone
+Bone,Bone
+Lymph Node,Lymph Node
+Other,Bone
+Lung/Pleura,Lymph Node
+Liver,Liver
+Other,Other
+Other,Other
+Other,Other
+Other,Other
+Lung/Pleura,Lung/Pleura
+Liver,Liver
+Other,Other
+Other,Brain
+Bone,Bone
+Brain,Brain
+Bone,Bone
+Other,Lung/Pleura
+Liver,Liver
+Other,Other
+Other,Other
+Other,Other
+Liver,Liver
+Other,Other
+Lymph Node,Lymph Node
+Lymph Node,Lymph Node
+Brain,Brain
+Other,Lung/Pleura
+Liver,Other
+Lung/Pleura,Lung/Pleura
+Bone,Bone
+Other,Other
+Other,Other
+Liver,Liver
+Liver,Liver
+Other,Other
+Bone,Bone
+Other,Lymph Node
+Other,Other
+Brain,Brain
+Other,Other
+Other,Other
+Lymph Node,Lymph Node
+Other,Other
+Lung/Pleura,Other
+Brain,Brain
+Lung/Pleura,Other
+Brain,Brain
+Other,Other
+Other,Other
+Brain,Brain
+Other,Other

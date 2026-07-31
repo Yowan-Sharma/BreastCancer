@@ -1,0 +1,13 @@
+Sample_ID,True_Label,Predicted_Label,Confidence,Top_SHAP_Positive,Top_SHAP_Negative,Failure_Mode,Possible_Cause
+GSM5344162,Brain,Other,0.6928756968797538,Gene_AGT,Gene_ACTR3B,Rare Class Imbalance & Fallback Attractor,Majority/Fallback Class Attraction (Subtle gene expression profile misaligned with primary organ threshold)
+GSM5344158,Lymph Node,Other,0.6147425301031754,Gene_SOCS1,Gene_ACTR3B,Rare Class Imbalance & Fallback Attractor,Majority/Fallback Class Attraction (Subtle gene expression profile misaligned with primary organ threshold)
+GSM5344042,Lymph Node,Lung/Pleura,0.8092301795090556,Gene_SOCS1,Gene_ACTR3B,Rare Class Imbalance,Small Cohort Imbalance (N=3 in test set; extreme sample variance)
+GSM5344161,Brain,Other,0.745464457785379,Gene_SFRP2,Gene_ACTR3B,Rare Class Imbalance & Fallback Attractor,Majority/Fallback Class Attraction (Subtle gene expression profile misaligned with primary organ threshold)
+GSM5344146,Lymph Node,Other,0.9209192232836036,Gene_CRYAB,Gene_ACTR3B,Rare Class Imbalance & Fallback Attractor,Majority/Fallback Class Attraction (Subtle gene expression profile misaligned with primary organ threshold)
+GSM5344220,Bone,Liver,0.9827629246248468,Gene_AGT,Gene_ACTR3B,Shared Biological Profile Overlap,Shared Molecular Profile (Overlapping stromal/vascular marker expression)
+GSM5344062,Bone,Other,0.7662160835141073,Gene_SFRP2,Gene_ACTR3B,Rare Class Imbalance & Fallback Attractor,Majority/Fallback Class Attraction (Subtle gene expression profile misaligned with primary organ threshold)
+GSM5344172,Lung/Pleura,Other,0.8276380302839729,Gene_CRYAB,Gene_ACTR3B,Rare Class Imbalance & Fallback Attractor,Majority/Fallback Class Attraction (Subtle gene expression profile misaligned with primary organ threshold)
+GSM5344113,Bone,Other,0.6604403832343552,Gene_CRYAB,Gene_ACTR3B,Rare Class Imbalance & Fallback Attractor,Majority/Fallback Class Attraction (Subtle gene expression profile misaligned with primary organ threshold)
+GSM5344195,Brain,Other,0.8599953176339528,Gene_AGT,Gene_ACTR3B,Rare Class Imbalance & Fallback Attractor,Majority/Fallback Class Attraction (Subtle gene expression profile misaligned with primary organ threshold)
+GSM5344061,Lung/Pleura,Other,0.4079457780746953,Gene_CCNA1,Gene_ACTR3B,Rare Class Imbalance & Fallback Attractor,Majority/Fallback Class Attraction (Subtle gene expression profile misaligned with primary organ threshold)
+GSM5344074,Liver,Bone,0.6785066989921994,Gene_WIF1,Gene_ACTR3B,Low Prediction Confidence,Low Calibrated Prediction Confidence (< 70%)
