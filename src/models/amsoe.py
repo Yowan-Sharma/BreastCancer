@@ -1,7 +1,7 @@
 import os
 import numpy as np
 import pandas as pd
-from typing import Dict, List, Tuple, Any
+from typing import Dict, List, Tuple, Any, Optional
 from sklearn.base import BaseEstimator, ClassifierMixin
 from sklearn.model_selection import StratifiedKFold
 from sklearn.metrics import f1_score, accuracy_score, precision_recall_fscore_support
@@ -78,13 +78,22 @@ class AutomatedModelSelectionOptimizationEngine(BaseEstimator, ClassifierMixin):
         except ImportError:
             self.candidate_pool["CatBoost"] = AdaBoostClassifier(n_estimators=100, random_state=self.random_state)
 
-    def fit(self, X: np.ndarray, y: np.ndarray) -> "AutomatedModelSelectionOptimizationEngine":
+    def fit(
+        self,
+        X: np.ndarray,
+        y: np.ndarray,
+        fold_features: Optional[List[Tuple[np.ndarray, np.ndarray]]] = None
+    ) -> "AutomatedModelSelectionOptimizationEngine":
         self._init_candidate_pool()
         self.classes_ = np.unique(y)
 
         records = []
 
-        print(f"\n--- Module 6 (AMSOE): Evaluating Candidate Model Pool across {len(self.candidate_pool)} Classifiers ---")
+        if fold_features is not None:
+            print(f"\n--- Module 6 (AMSOE): Evaluating Candidate Model Pool with 100% UN-LEAKED Nested CV Features ---")
+        else:
+            print(f"\n--- Module 6 (AMSOE): Evaluating Candidate Model Pool across {len(self.candidate_pool)} Classifiers ---")
+
         skf = StratifiedKFold(n_splits=min(self.cv_folds, 3), shuffle=True, random_state=self.random_state)
 
         for name, model in self.candidate_pool.items():
@@ -93,9 +102,12 @@ class AutomatedModelSelectionOptimizationEngine(BaseEstimator, ClassifierMixin):
 
             label_map = {cls_n: i for i, cls_n in enumerate(self.classes_)}
 
-            for train_idx, val_idx in skf.split(X, y):
-                X_tr, y_tr = X[train_idx], y[train_idx]
-                X_va, y_va = X[val_idx], y[val_idx]
+            for fold_idx, (train_idx, val_idx) in enumerate(skf.split(X, y)):
+                if fold_features is not None and fold_idx < len(fold_features):
+                    X_tr, X_va = fold_features[fold_idx]
+                else:
+                    X_tr, X_va = X[train_idx], X[val_idx]
+                y_tr, y_va = y[train_idx], y[val_idx]
 
                 try:
                     from imblearn.over_sampling import SMOTE
@@ -205,14 +217,26 @@ class AutomatedModelSelectionOptimizationEngine(BaseEstimator, ClassifierMixin):
         label_map = {cls_n: i for i, cls_n in enumerate(self.classes_)}
 
         for name, model in zip(self.top_committee_names, self.top_committee_models):
-            if "XGBClassifier" in str(type(model)):
-                p = model.predict_proba(X)
-            elif hasattr(model, "predict_proba"):
-                p = model.predict_proba(X)
+            if hasattr(model, "predict_proba"):
+                raw_p = model.predict_proba(X)
+                model_cls = getattr(model, "classes_", self.classes_)
+                if "XGBClassifier" in str(type(model)):
+                    model_cls = np.array([self.classes_[i] if isinstance(i, (int, np.integer)) else i for i in model_cls])
+                
+                p = np.zeros((len(X), len(self.classes_)))
+                for c_i, cls_name in enumerate(model_cls):
+                    g_matches = np.where(self.classes_ == cls_name)[0]
+                    if len(g_matches) > 0:
+                        p[:, g_matches[0]] = raw_p[:, c_i]
             else:
                 preds = model.predict(X)
-                p = np.eye(len(self.classes_))[np.searchsorted(self.classes_, preds)]
+                p = np.zeros((len(X), len(self.classes_)))
+                for i_sample, pred_lbl in enumerate(preds):
+                    g_matches = np.where(self.classes_ == pred_lbl)[0]
+                    if len(g_matches) > 0:
+                        p[i_sample, g_matches[0]] = 1.0
             probas_list.append(p)
+
 
         # Compute Soft Voting Average
         ensemble_proba = np.mean(probas_list, axis=0)

@@ -1,0 +1,5465 @@
+{
+  "metadata": {
+    "version": "1.0-frozen",
+    "n_genes": 771,
+    "n_pathways": 35,
+    "n_hallmarks": 6,
+    "n_organs": 6,
+    "n_gene_pathway_edges": 794,
+    "n_pathway_hallmark_edges": 35,
+    "n_ppi_edges": 58
+  },
+  "node_types": {
+    "Gene": [
+      "ABCA8",
+      "ABCF1",
+      "ACTR3B",
+      "ACVR1B",
+      "ACVR1C",
+      "ACVRL1",
+      "ADAM12",
+      "ADCY9",
+      "ADD1",
+      "ADM",
+      "AGR2",
+      "AGT",
+      "AGTR1",
+      "AKT3",
+      "ALDH1A1",
+      "ALDOA",
+      "ANGPT1",
+      "ANLN",
+      "ANXA9",
+      "APH1B",
+      "APOD",
+      "APOE",
+      "AR",
+      "AREG",
+      "ARID1A",
+      "ARNT2",
+      "ASPM",
+      "ASPN",
+      "ATAD2",
+      "ATM",
+      "ATP10B",
+      "AURKA",
+      "AURKB",
+      "AXIN1",
+      "AXIN2",
+      "B3GNT3",
+      "BAD",
+      "BAG1",
+      "BAIAP2L1",
+      "BAIAP3",
+      "BAMBI",
+      "BAX",
+      "BBC3",
+      "BBOX1",
+      "BCAS1",
+      "BCL11A",
+      "BCL2",
+      "BCL2A1",
+      "BCL2L1",
+      "BCL6B",
+      "BDNF",
+      "BIRC5",
+      "BLM",
+      "BLVRA",
+      "BMP2",
+      "BMP4",
+      "BMP5",
+      "BMP6",
+      "BMP7",
+      "BMP8A",
+      "BMPR1A",
+      "BMPR1B",
+      "BMPR2",
+      "BNC2",
+      "BNIP3",
+      "BORCS7",
+      "BRCA1",
+      "BRCA2",
+      "BTG2",
+      "C5orf38",
+      "CA12",
+      "CACNA1D",
+      "CACNA1H",
+      "CACNA2D1",
+      "CACNA2D3",
+      "CACNG1",
+      "CACNG4",
+      "CACNG6",
+      "CALML5",
+      "CAMK2B",
+      "CAV1",
+      "CBLC",
+      "CCL2",
+      "CCL21",
+      "CCL3L1",
+      "CCL4",
+      "CCL5",
+      "CCL7",
+      "CCL8",
+      "CCNA1",
+      "CCNA2",
+      "CCNB1",
+      "CCND1",
+      "CCND2",
+      "CCNE1",
+      "CCNE2",
+      "CCR1",
+      "CCR2",
+      "CCR5",
+      "CD163",
+      "CD19",
+      "CD1E",
+      "CD24",
+      "CD27",
+      "CD274",
+      "CD276",
+      "CD34",
+      "CD36",
+      "CD44",
+      "CD68",
+      "CD84",
+      "CD8A",
+      "CD8B",
+      "CDC14A",
+      "CDC14B",
+      "CDC20",
+      "CDC25A",
+      "CDC25B",
+      "CDC25C",
+      "CDC6",
+      "CDC7",
+      "CDCA1",
+      "CDCA5",
+      "CDCA7L",
+      "CDCA8",
+      "CDH1",
+      "CDH2",
+      "CDH3",
+      "CDH5",
+      "CDK1",
+      "CDK4",
+      "CDK6",
+      "CDKN1A",
+      "CDKN1B",
+      "CDKN1C",
+      "CDKN2A",
+      "CDKN2B",
+      "CDKN2C",
+      "CDKN2D",
+      "CDKN3",
+      "CEACAM5",
+      "CEACAM6",
+      "CENPF",
+      "CEP55",
+      "CETN2",
+      "CFD",
+      "CHAD",
+      "CHEK2",
+      "CHI3L1",
+      "CHIT1",
+      "CHRNA5",
+      "CKB",
+      "CKMT1A",
+      "CKS1B",
+      "CLDN1",
+      "CLDN3",
+      "CLDN4",
+      "CLDN7",
+      "CLEC14A",
+      "CLEC5A",
+      "CMKLR1",
+      "CNTFR",
+      "COL11A1",
+      "COL27A1",
+      "COL2A1",
+      "COL4A6",
+      "COL6A3",
+      "COL7A1",
+      "COL9A3",
+      "COLEC12",
+      "COMP",
+      "CPA3",
+      "CREBBP",
+      "CRYAB",
+      "CSF3R",
+      "CTSW",
+      "CXADR",
+      "CXCL10",
+      "CXCL12",
+      "CXCL13",
+      "CXCL5",
+      "CXCL8",
+      "CXCL9",
+      "CXCR6",
+      "CXorf36",
+      "CXXC5",
+      "CYBB",
+      "CYP4F3",
+      "DCN",
+      "DDB2",
+      "DDR2",
+      "DDX39A",
+      "DEPDC1",
+      "DHRS2",
+      "DKK1",
+      "DKK2",
+      "DLGAP5",
+      "DLL1",
+      "DLL3",
+      "DLL4",
+      "DNAJC12",
+      "DPT",
+      "DSC2",
+      "DTX1",
+      "DTX3",
+      "DTX4",
+      "DUSP4",
+      "DUSP6",
+      "E2F1",
+      "E2F5",
+      "ECM2",
+      "EDN1",
+      "EDNRB",
+      "EFNA3",
+      "EFNA5",
+      "EGF",
+      "EGFR",
+      "EGLN2",
+      "EGLN3",
+      "EIF2AK3",
+      "EIF3B",
+      "EIF4E2",
+      "EIF4EBP1",
+      "ELF3",
+      "ELK3",
+      "ELOVL2",
+      "EMCN",
+      "ENO1",
+      "ENPP2",
+      "EP300",
+      "EPAS1",
+      "ERBB2",
+      "ERBB4",
+      "ERCC1",
+      "EREG",
+      "ESPL1",
+      "ESR1",
+      "ETV4",
+      "ETV7",
+      "EXO1",
+      "EYA1",
+      "EYA2",
+      "EYA4",
+      "F3",
+      "FAM124B",
+      "FAM198B",
+      "FAM214A",
+      "FAM83D",
+      "FANCF",
+      "FAP",
+      "FBN1",
+      "FGF1",
+      "FGF10",
+      "FGF12",
+      "FGF13",
+      "FGF18",
+      "FGF2",
+      "FGF7",
+      "FGF9",
+      "FGFR2",
+      "FGFR3",
+      "FGFR4",
+      "FGL2",
+      "FHL1",
+      "FLI1",
+      "FLNC",
+      "FLRT3",
+      "FLT3",
+      "FNBP1",
+      "FOS",
+      "FOSL1",
+      "FOXA1",
+      "FOXC1",
+      "FOXC2",
+      "FOXM1",
+      "FOXP3",
+      "FREM2",
+      "FST",
+      "FSTL1",
+      "FSTL3",
+      "FUT3",
+      "FXYD3",
+      "FZD10",
+      "FZD7",
+      "FZD8",
+      "FZD9",
+      "G6PD",
+      "GABRP",
+      "GADD45A",
+      "GADD45B",
+      "GADD45G",
+      "GAS1",
+      "GATA3",
+      "GATA4",
+      "GDF15",
+      "GDF5",
+      "GGH",
+      "GHR",
+      "GJB2",
+      "GLI3",
+      "GNG4",
+      "GNLY",
+      "GPC4",
+      "GPR160",
+      "GPX3",
+      "GRB2",
+      "GRB7",
+      "GREM1",
+      "GRIA3",
+      "GRIN1",
+      "GRIN2A",
+      "GSK3B",
+      "GTF2H2",
+      "GUSB",
+      "GZMA",
+      "GZMB",
+      "GZMH",
+      "GZMM",
+      "HAPLN1",
+      "HAS1",
+      "HBB",
+      "HDAC1",
+      "HDAC10",
+      "HDAC11",
+      "HDAC2",
+      "HDAC5",
+      "HDAC6",
+      "HDC",
+      "HEG1",
+      "HELLS",
+      "HEMK1",
+      "HES1",
+      "HGF",
+      "HIF1A",
+      "HIST1H1C",
+      "HIST1H2BH",
+      "HIST1H3H",
+      "HIST3H2BB",
+      "HK2",
+      "HLA-A",
+      "HLA-B",
+      "HLA-C",
+      "HLA-DMA",
+      "HLA-DMB",
+      "HLA-DOB",
+      "HLA-DPA1",
+      "HLA-DPB1",
+      "HLA-DQA1",
+      "HLA-DQB1",
+      "HLA-DRA",
+      "HLA-DRB1",
+      "HLA-E",
+      "HMGA1",
+      "HNF1A",
+      "HOXA5",
+      "HOXA7",
+      "HOXA9",
+      "HOXB13",
+      "HOXB3",
+      "HSPA2",
+      "IBSP",
+      "ICAM1",
+      "ID1",
+      "ID2",
+      "ID4",
+      "IDO1",
+      "IFT140",
+      "IGF1",
+      "IGF1R",
+      "IKZF3",
+      "IL10RA",
+      "IL11RA",
+      "IL12RB2",
+      "IL13RA1",
+      "IL1B",
+      "IL1R2",
+      "IL1RN",
+      "IL20RA",
+      "IL20RB",
+      "IL22RA2",
+      "IL24",
+      "IL2RA",
+      "IL2RB",
+      "IL3RA",
+      "IL4R",
+      "IL6",
+      "IL6R",
+      "IL7R",
+      "INHBA",
+      "INHBB",
+      "IRF6",
+      "IRX1",
+      "ISG15",
+      "ISM1",
+      "ITGA6",
+      "ITGAV",
+      "ITGB1",
+      "ITGB3",
+      "ITGB6",
+      "ITPR1",
+      "JAG1",
+      "JAG2",
+      "JAK1",
+      "JAK2",
+      "JAK3",
+      "JAM2",
+      "JCAD",
+      "JUN",
+      "KAT2B",
+      "KCNB1",
+      "KDR",
+      "KIAA0040",
+      "KIF11",
+      "KIF14",
+      "KIF23",
+      "KIF2C",
+      "KIFC1",
+      "KIT",
+      "KLRK1",
+      "KNTC2",
+      "KRT14",
+      "KRT17",
+      "KRT5",
+      "KRT6B",
+      "KRT7",
+      "LAD1",
+      "LAG3",
+      "LAMA3",
+      "LAMB3",
+      "LAMC2",
+      "LEF1",
+      "LEFTY2",
+      "LEMD1",
+      "LEP",
+      "LEPR",
+      "LFNG",
+      "LIF",
+      "LIFR",
+      "LINC02381",
+      "LPL",
+      "LRP2",
+      "LRRC32",
+      "LTB",
+      "LTBP1",
+      "MAD2L1",
+      "MAF",
+      "MAML2",
+      "MAP2K4",
+      "MAP3K12",
+      "MAPK1",
+      "MAPK10",
+      "MAPK3",
+      "MAPK8IP2",
+      "MAPT",
+      "MARCO",
+      "MCM2",
+      "MCM3",
+      "MDM2",
+      "MED1",
+      "MELK",
+      "MEOX2",
+      "MET",
+      "MFNG",
+      "MIA",
+      "MIS18A",
+      "MKI67",
+      "MLH1",
+      "MLLT3",
+      "MLPH",
+      "MME",
+      "MMP11",
+      "MMP14",
+      "MMP3",
+      "MMP7",
+      "MMP9",
+      "MMRN2",
+      "MRE11",
+      "MS4A2",
+      "MSR1",
+      "MT1G",
+      "MTOR",
+      "MUC1",
+      "MUS81",
+      "MYBL2",
+      "MYC",
+      "MYCN",
+      "MYCT1",
+      "NASP",
+      "NAT1",
+      "NCAM1",
+      "NCAPH2",
+      "NDP",
+      "NEIL1",
+      "NEIL2",
+      "NEIL3",
+      "NEO1",
+      "NETO2",
+      "NFATC1",
+      "NFKBIZ",
+      "NGFR",
+      "NKG7",
+      "NOD2",
+      "NOTCH1",
+      "NOTCH2",
+      "NOTCH3",
+      "NPEPPS",
+      "NPR1",
+      "NR4A1",
+      "NR4A3",
+      "NRCAM",
+      "NRDE2",
+      "NRXN1",
+      "NRXN3",
+      "NSD1",
+      "NSD3",
+      "NTRK2",
+      "NUDT1",
+      "NUMBL",
+      "NUPR1",
+      "OAS3",
+      "OAZ1",
+      "OCLN",
+      "OGN",
+      "OLFML2B",
+      "ORC6L",
+      "PALB2",
+      "PALMD",
+      "PARP1",
+      "PARP2",
+      "PARP4",
+      "PAX5",
+      "PAX8",
+      "PBX3",
+      "PCK1",
+      "PCNA",
+      "PDCD1",
+      "PDCD1LG2",
+      "PDE9A",
+      "PDGFB",
+      "PDGFRA",
+      "PDGFRB",
+      "PDK4",
+      "PECAM1",
+      "PFDN2",
+      "PGK1",
+      "PGR",
+      "PHGDH",
+      "PIK3CA",
+      "PIK3CD",
+      "PIK3CG",
+      "PIK3R1",
+      "PIK3R2",
+      "PIK3R3",
+      "PIK3R5",
+      "PIM1",
+      "PIP",
+      "PKMYT1",
+      "PLA1A",
+      "PLA2G2A",
+      "PLA2G3",
+      "PLA2G4A",
+      "PLA2G4F",
+      "PLAT",
+      "PLCB1",
+      "PLCB4",
+      "PLCE1",
+      "PLD1",
+      "PMS2",
+      "POLD1",
+      "POLQ",
+      "POLR2A",
+      "POPDC3",
+      "PPARG",
+      "PPARGC1A",
+      "PPP2CB",
+      "PPP2R1A",
+      "PPP2R2C",
+      "PRC1",
+      "PREP",
+      "PRF1",
+      "PRKAA2",
+      "PRKACA",
+      "PRKACB",
+      "PRKCA",
+      "PRKCB",
+      "PRKDC",
+      "PRKX",
+      "PRLR",
+      "PROM1",
+      "PSAT1",
+      "PSMB10",
+      "PSMB7",
+      "PSMB9",
+      "PTCH1",
+      "PTEN",
+      "PTGDS",
+      "PTGER3",
+      "PTGS2",
+      "PTTG1",
+      "PUM1",
+      "PYCARD",
+      "RAC2",
+      "RAC3",
+      "RAD51",
+      "RAD51C",
+      "RAD52",
+      "RAD54L",
+      "RARRES3",
+      "RASAL1",
+      "RASGRF1",
+      "RASGRF2",
+      "RASGRP1",
+      "RB1",
+      "RBL1",
+      "RBL2",
+      "RBX1",
+      "RELN",
+      "RFC4",
+      "RNASE2",
+      "RNF103",
+      "ROBO4",
+      "ROCK1",
+      "ROCK2",
+      "RORA",
+      "RORB",
+      "RPS6KA5",
+      "RPS6KB1",
+      "RPS6KB2",
+      "RRM2",
+      "RUNX3",
+      "S100A14",
+      "S100A7",
+      "S1PR1",
+      "SCARA5",
+      "SCUBE2",
+      "SDHA",
+      "SELE",
+      "SERBP1",
+      "SERPINB5",
+      "SERPINH1",
+      "SFN",
+      "SFRP1",
+      "SFRP2",
+      "SFRP4",
+      "SHC2",
+      "SHC4",
+      "SHE",
+      "SHMT2",
+      "SIDT1",
+      "SIGIRR",
+      "SIX1",
+      "SKA3",
+      "SKP1",
+      "SKP2",
+      "SLC2A1",
+      "SLC39A6",
+      "SLC44A4",
+      "SLPI",
+      "SMAD1",
+      "SMAD3",
+      "SMAD4",
+      "SMAD5",
+      "SMC1B",
+      "SMO",
+      "SMURF2",
+      "SNAI1",
+      "SNAI2",
+      "SOCS1",
+      "SOCS2",
+      "SOCS3",
+      "SOX10",
+      "SOX17",
+      "SOX2",
+      "SOX9",
+      "SP1",
+      "SPC25",
+      "SPDEF",
+      "SPN",
+      "SPP1",
+      "SPRY1",
+      "SPRY2",
+      "SPRY4",
+      "SRPX",
+      "ST6GALNAC2",
+      "STAT1",
+      "STC1",
+      "STK11IP",
+      "SUV39H2",
+      "SYTL4",
+      "TAP1",
+      "TAP2",
+      "TAPBP",
+      "TBC1D10B",
+      "TBC1D9",
+      "TBP",
+      "TBX1",
+      "TCEAL1",
+      "TCF4",
+      "TCF7L1",
+      "TEK",
+      "TFDP1",
+      "TFF1",
+      "TFF3",
+      "TFRC",
+      "TGFB1",
+      "TGFB2",
+      "TGFB3",
+      "TGFBR2",
+      "THBS1",
+      "THBS2",
+      "THBS4",
+      "THY1",
+      "TIE1",
+      "TIGIT",
+      "TIMP4",
+      "TLE3",
+      "TLR4",
+      "TLX1",
+      "TMEM45B",
+      "TMPRSS2",
+      "TMPRSS4",
+      "TNF",
+      "TNFAIP6",
+      "TNFSF10",
+      "TNKS",
+      "TNKS2",
+      "TNN",
+      "TOP2A",
+      "TP53",
+      "TPSAB1",
+      "TRIP13",
+      "TSPAN1",
+      "TSPAN7",
+      "TTK",
+      "TTYH1",
+      "TUBA4A",
+      "TWIST1",
+      "TWIST2",
+      "TYK2",
+      "TYMP",
+      "TYMS",
+      "UBB",
+      "UBE2C",
+      "UBE2T",
+      "VCAN",
+      "VEGFA",
+      "VEGFD",
+      "VIM",
+      "VIT",
+      "WDR77",
+      "WEE1",
+      "WIF1",
+      "WNT10A",
+      "WNT11",
+      "WNT2",
+      "WNT4",
+      "WNT5A",
+      "WNT5B",
+      "WNT6",
+      "WNT7B",
+      "WRN",
+      "WT1",
+      "XRCC2",
+      "XRCC3",
+      "ZBTB16",
+      "ZEB1",
+      "ZEB2",
+      "ZFPM2",
+      "ZFYVE9",
+      "ZIC2",
+      "ZNF205"
+    ],
+    "Pathway": [
+      "Estrogen_Receptor_Signaling",
+      "HER2_ErbB_Cascade",
+      "Cell_Cycle_G1_S_Checkpoints",
+      "PI3K_Akt_mTOR_Axis",
+      "Cytolytic_T_Cell_Immune",
+      "EMT_and_Invasive_Plasticity",
+      "DNA_Repair_and_HRD",
+      "Hypoxia_and_Angiogenesis",
+      "Apoptosis_and_Survival",
+      "Lymph_Node_TME_Stromal",
+      "Wnt_Beta_Catenin_Pathway",
+      "Notch_Signaling_Program",
+      "Hedgehog_Developmental",
+      "JAK_STAT_Inflammatory",
+      "NFkB_Immune_Activation",
+      "MAPK_ERK_Mitogenic",
+      "TGF_Beta_Smad_Signaling",
+      "Chromatin_Remodeling_Epigenetic",
+      "Telomere_Maintenance",
+      "Autophagy_Lysosomal",
+      "Extracellular_Matrix_Remodeling",
+      "Interferon_Alpha_Beta_Response",
+      "Macrophage_M2_Polarization",
+      "Immune_Checkpoint_Exhaustion",
+      "Basal_Like_Stemness",
+      "Luminal_A_Differentiation",
+      "Luminal_B_Proliferation",
+      "Claudin_Low_Mesenchymal",
+      "Glycolysis_and_Metabolic_Shift",
+      "Lipid_Metabolism_Reprogramming",
+      "Peroxisome_and_Oxidative_Stress",
+      "Receptor_Tyrosine_Kinase_Signaling",
+      "DNA_Methylation_Maintenance",
+      "Heat_Shock_Stress_Response",
+      "General_Cancer_Biomarker_Panel"
+    ],
+    "Hallmark": [
+      "Hormonal_Signalling",
+      "Cell_Cycle_Activity",
+      "Immune_Activity",
+      "EMT_Invasion",
+      "Proliferation",
+      "Metastatic_Aggressiveness"
+    ],
+    "Organ": [
+      "Bone",
+      "Liver",
+      "Lung/Pleura",
+      "Brain",
+      "Lymph Node",
+      "Other"
+    ]
+  },
+  "edges": {
+    "gene_pathway_edges": [
+      {
+        "source": "ESR1",
+        "target": "Estrogen_Receptor_Signaling",
+        "weight": 1.0
+      },
+      {
+        "source": "PGR",
+        "target": "Estrogen_Receptor_Signaling",
+        "weight": 1.0
+      },
+      {
+        "source": "FOXA1",
+        "target": "Estrogen_Receptor_Signaling",
+        "weight": 1.0
+      },
+      {
+        "source": "GATA3",
+        "target": "Estrogen_Receptor_Signaling",
+        "weight": 1.0
+      },
+      {
+        "source": "CA12",
+        "target": "Estrogen_Receptor_Signaling",
+        "weight": 1.0
+      },
+      {
+        "source": "BAG1",
+        "target": "Estrogen_Receptor_Signaling",
+        "weight": 1.0
+      },
+      {
+        "source": "NAT1",
+        "target": "Estrogen_Receptor_Signaling",
+        "weight": 1.0
+      },
+      {
+        "source": "AR",
+        "target": "Estrogen_Receptor_Signaling",
+        "weight": 1.0
+      },
+      {
+        "source": "BCL2",
+        "target": "Estrogen_Receptor_Signaling",
+        "weight": 1.0
+      },
+      {
+        "source": "ERBB4",
+        "target": "Estrogen_Receptor_Signaling",
+        "weight": 1.0
+      },
+      {
+        "source": "SLC39A6",
+        "target": "Estrogen_Receptor_Signaling",
+        "weight": 1.0
+      },
+      {
+        "source": "ERBB2",
+        "target": "HER2_ErbB_Cascade",
+        "weight": 1.0
+      },
+      {
+        "source": "GRB7",
+        "target": "HER2_ErbB_Cascade",
+        "weight": 1.0
+      },
+      {
+        "source": "EGFR",
+        "target": "HER2_ErbB_Cascade",
+        "weight": 1.0
+      },
+      {
+        "source": "MAPK1",
+        "target": "HER2_ErbB_Cascade",
+        "weight": 1.0
+      },
+      {
+        "source": "MAPK3",
+        "target": "HER2_ErbB_Cascade",
+        "weight": 1.0
+      },
+      {
+        "source": "MKI67",
+        "target": "Cell_Cycle_G1_S_Checkpoints",
+        "weight": 1.0
+      },
+      {
+        "source": "AURKA",
+        "target": "Cell_Cycle_G1_S_Checkpoints",
+        "weight": 1.0
+      },
+      {
+        "source": "BIRC5",
+        "target": "Cell_Cycle_G1_S_Checkpoints",
+        "weight": 1.0
+      },
+      {
+        "source": "CCNB1",
+        "target": "Cell_Cycle_G1_S_Checkpoints",
+        "weight": 1.0
+      },
+      {
+        "source": "MYBL2",
+        "target": "Cell_Cycle_G1_S_Checkpoints",
+        "weight": 1.0
+      },
+      {
+        "source": "CDC20",
+        "target": "Cell_Cycle_G1_S_Checkpoints",
+        "weight": 1.0
+      },
+      {
+        "source": "CCND1",
+        "target": "Cell_Cycle_G1_S_Checkpoints",
+        "weight": 1.0
+      },
+      {
+        "source": "CDK4",
+        "target": "Cell_Cycle_G1_S_Checkpoints",
+        "weight": 1.0
+      },
+      {
+        "source": "CDK6",
+        "target": "Cell_Cycle_G1_S_Checkpoints",
+        "weight": 1.0
+      },
+      {
+        "source": "CDKN1A",
+        "target": "Cell_Cycle_G1_S_Checkpoints",
+        "weight": 1.0
+      },
+      {
+        "source": "CDKN2A",
+        "target": "Cell_Cycle_G1_S_Checkpoints",
+        "weight": 1.0
+      },
+      {
+        "source": "E2F1",
+        "target": "Cell_Cycle_G1_S_Checkpoints",
+        "weight": 1.0
+      },
+      {
+        "source": "RB1",
+        "target": "Cell_Cycle_G1_S_Checkpoints",
+        "weight": 1.0
+      },
+      {
+        "source": "MCM2",
+        "target": "Cell_Cycle_G1_S_Checkpoints",
+        "weight": 1.0
+      },
+      {
+        "source": "PIK3CA",
+        "target": "PI3K_Akt_mTOR_Axis",
+        "weight": 1.0
+      },
+      {
+        "source": "AKT3",
+        "target": "PI3K_Akt_mTOR_Axis",
+        "weight": 1.0
+      },
+      {
+        "source": "MTOR",
+        "target": "PI3K_Akt_mTOR_Axis",
+        "weight": 1.0
+      },
+      {
+        "source": "PTEN",
+        "target": "PI3K_Akt_mTOR_Axis",
+        "weight": 1.0
+      },
+      {
+        "source": "RPS6KB1",
+        "target": "PI3K_Akt_mTOR_Axis",
+        "weight": 1.0
+      },
+      {
+        "source": "CD8A",
+        "target": "Cytolytic_T_Cell_Immune",
+        "weight": 1.0
+      },
+      {
+        "source": "GZMA",
+        "target": "Cytolytic_T_Cell_Immune",
+        "weight": 1.0
+      },
+      {
+        "source": "PRF1",
+        "target": "Cytolytic_T_Cell_Immune",
+        "weight": 1.0
+      },
+      {
+        "source": "STAT1",
+        "target": "Cytolytic_T_Cell_Immune",
+        "weight": 1.0
+      },
+      {
+        "source": "PDCD1",
+        "target": "Cytolytic_T_Cell_Immune",
+        "weight": 1.0
+      },
+      {
+        "source": "CD274",
+        "target": "Cytolytic_T_Cell_Immune",
+        "weight": 1.0
+      },
+      {
+        "source": "LAG3",
+        "target": "Cytolytic_T_Cell_Immune",
+        "weight": 1.0
+      },
+      {
+        "source": "GZMB",
+        "target": "Cytolytic_T_Cell_Immune",
+        "weight": 1.0
+      },
+      {
+        "source": "SNAI1",
+        "target": "EMT_and_Invasive_Plasticity",
+        "weight": 1.0
+      },
+      {
+        "source": "SNAI2",
+        "target": "EMT_and_Invasive_Plasticity",
+        "weight": 1.0
+      },
+      {
+        "source": "TWIST1",
+        "target": "EMT_and_Invasive_Plasticity",
+        "weight": 1.0
+      },
+      {
+        "source": "ZEB1",
+        "target": "EMT_and_Invasive_Plasticity",
+        "weight": 1.0
+      },
+      {
+        "source": "ZEB2",
+        "target": "EMT_and_Invasive_Plasticity",
+        "weight": 1.0
+      },
+      {
+        "source": "VIM",
+        "target": "EMT_and_Invasive_Plasticity",
+        "weight": 1.0
+      },
+      {
+        "source": "CDH2",
+        "target": "EMT_and_Invasive_Plasticity",
+        "weight": 1.0
+      },
+      {
+        "source": "MMP9",
+        "target": "EMT_and_Invasive_Plasticity",
+        "weight": 1.0
+      },
+      {
+        "source": "TGFB1",
+        "target": "EMT_and_Invasive_Plasticity",
+        "weight": 1.0
+      },
+      {
+        "source": "BRCA1",
+        "target": "DNA_Repair_and_HRD",
+        "weight": 1.0
+      },
+      {
+        "source": "BRCA2",
+        "target": "DNA_Repair_and_HRD",
+        "weight": 1.0
+      },
+      {
+        "source": "ATM",
+        "target": "DNA_Repair_and_HRD",
+        "weight": 1.0
+      },
+      {
+        "source": "CHEK2",
+        "target": "DNA_Repair_and_HRD",
+        "weight": 1.0
+      },
+      {
+        "source": "RAD51",
+        "target": "DNA_Repair_and_HRD",
+        "weight": 1.0
+      },
+      {
+        "source": "TP53",
+        "target": "DNA_Repair_and_HRD",
+        "weight": 1.0
+      },
+      {
+        "source": "PALB2",
+        "target": "DNA_Repair_and_HRD",
+        "weight": 1.0
+      },
+      {
+        "source": "VEGFA",
+        "target": "Hypoxia_and_Angiogenesis",
+        "weight": 1.0
+      },
+      {
+        "source": "HIF1A",
+        "target": "Hypoxia_and_Angiogenesis",
+        "weight": 1.0
+      },
+      {
+        "source": "ANGPT1",
+        "target": "Hypoxia_and_Angiogenesis",
+        "weight": 1.0
+      },
+      {
+        "source": "KDR",
+        "target": "Hypoxia_and_Angiogenesis",
+        "weight": 1.0
+      },
+      {
+        "source": "EPAS1",
+        "target": "Hypoxia_and_Angiogenesis",
+        "weight": 1.0
+      },
+      {
+        "source": "PDGFB",
+        "target": "Hypoxia_and_Angiogenesis",
+        "weight": 1.0
+      },
+      {
+        "source": "BCL2",
+        "target": "Apoptosis_and_Survival",
+        "weight": 1.0
+      },
+      {
+        "source": "BAX",
+        "target": "Apoptosis_and_Survival",
+        "weight": 1.0
+      },
+      {
+        "source": "BAD",
+        "target": "Apoptosis_and_Survival",
+        "weight": 1.0
+      },
+      {
+        "source": "SLPI",
+        "target": "Lymph_Node_TME_Stromal",
+        "weight": 1.0
+      },
+      {
+        "source": "WIF1",
+        "target": "Lymph_Node_TME_Stromal",
+        "weight": 1.0
+      },
+      {
+        "source": "HBB",
+        "target": "Lymph_Node_TME_Stromal",
+        "weight": 1.0
+      },
+      {
+        "source": "ABCA8",
+        "target": "Lymph_Node_TME_Stromal",
+        "weight": 1.0
+      },
+      {
+        "source": "BMP5",
+        "target": "Lymph_Node_TME_Stromal",
+        "weight": 1.0
+      },
+      {
+        "source": "PLA2G2A",
+        "target": "Lymph_Node_TME_Stromal",
+        "weight": 1.0
+      },
+      {
+        "source": "IL6",
+        "target": "Lymph_Node_TME_Stromal",
+        "weight": 1.0
+      },
+      {
+        "source": "PIP",
+        "target": "Lymph_Node_TME_Stromal",
+        "weight": 1.0
+      },
+      {
+        "source": "FAP",
+        "target": "Lymph_Node_TME_Stromal",
+        "weight": 1.0
+      },
+      {
+        "source": "GSK3B",
+        "target": "Wnt_Beta_Catenin_Pathway",
+        "weight": 1.0
+      },
+      {
+        "source": "AXIN1",
+        "target": "Wnt_Beta_Catenin_Pathway",
+        "weight": 1.0
+      },
+      {
+        "source": "MYC",
+        "target": "Wnt_Beta_Catenin_Pathway",
+        "weight": 1.0
+      },
+      {
+        "source": "CCND1",
+        "target": "Wnt_Beta_Catenin_Pathway",
+        "weight": 1.0
+      },
+      {
+        "source": "DKK1",
+        "target": "Wnt_Beta_Catenin_Pathway",
+        "weight": 1.0
+      },
+      {
+        "source": "NOTCH1",
+        "target": "Notch_Signaling_Program",
+        "weight": 1.0
+      },
+      {
+        "source": "NOTCH2",
+        "target": "Notch_Signaling_Program",
+        "weight": 1.0
+      },
+      {
+        "source": "NOTCH3",
+        "target": "Notch_Signaling_Program",
+        "weight": 1.0
+      },
+      {
+        "source": "JAG1",
+        "target": "Notch_Signaling_Program",
+        "weight": 1.0
+      },
+      {
+        "source": "DLL1",
+        "target": "Notch_Signaling_Program",
+        "weight": 1.0
+      },
+      {
+        "source": "HES1",
+        "target": "Notch_Signaling_Program",
+        "weight": 1.0
+      },
+      {
+        "source": "PTCH1",
+        "target": "Hedgehog_Developmental",
+        "weight": 1.0
+      },
+      {
+        "source": "SMO",
+        "target": "Hedgehog_Developmental",
+        "weight": 1.0
+      },
+      {
+        "source": "JAK1",
+        "target": "JAK_STAT_Inflammatory",
+        "weight": 1.0
+      },
+      {
+        "source": "JAK2",
+        "target": "JAK_STAT_Inflammatory",
+        "weight": 1.0
+      },
+      {
+        "source": "SOCS1",
+        "target": "JAK_STAT_Inflammatory",
+        "weight": 1.0
+      },
+      {
+        "source": "SOCS3",
+        "target": "JAK_STAT_Inflammatory",
+        "weight": 1.0
+      },
+      {
+        "source": "IL6R",
+        "target": "JAK_STAT_Inflammatory",
+        "weight": 1.0
+      },
+      {
+        "source": "TNF",
+        "target": "NFkB_Immune_Activation",
+        "weight": 1.0
+      },
+      {
+        "source": "MAPK1",
+        "target": "MAPK_ERK_Mitogenic",
+        "weight": 1.0
+      },
+      {
+        "source": "MAPK3",
+        "target": "MAPK_ERK_Mitogenic",
+        "weight": 1.0
+      },
+      {
+        "source": "TGFB1",
+        "target": "TGF_Beta_Smad_Signaling",
+        "weight": 1.0
+      },
+      {
+        "source": "TGFB2",
+        "target": "TGF_Beta_Smad_Signaling",
+        "weight": 1.0
+      },
+      {
+        "source": "TGFBR2",
+        "target": "TGF_Beta_Smad_Signaling",
+        "weight": 1.0
+      },
+      {
+        "source": "SMAD3",
+        "target": "TGF_Beta_Smad_Signaling",
+        "weight": 1.0
+      },
+      {
+        "source": "SMAD4",
+        "target": "TGF_Beta_Smad_Signaling",
+        "weight": 1.0
+      },
+      {
+        "source": "ARID1A",
+        "target": "Chromatin_Remodeling_Epigenetic",
+        "weight": 1.0
+      },
+      {
+        "source": "HDAC1",
+        "target": "Chromatin_Remodeling_Epigenetic",
+        "weight": 1.0
+      },
+      {
+        "source": "HDAC2",
+        "target": "Chromatin_Remodeling_Epigenetic",
+        "weight": 1.0
+      },
+      {
+        "source": "TNKS",
+        "target": "Telomere_Maintenance",
+        "weight": 1.0
+      },
+      {
+        "source": "MTOR",
+        "target": "Autophagy_Lysosomal",
+        "weight": 1.0
+      },
+      {
+        "source": "MMP3",
+        "target": "Extracellular_Matrix_Remodeling",
+        "weight": 1.0
+      },
+      {
+        "source": "MMP9",
+        "target": "Extracellular_Matrix_Remodeling",
+        "weight": 1.0
+      },
+      {
+        "source": "ISG15",
+        "target": "Interferon_Alpha_Beta_Response",
+        "weight": 1.0
+      },
+      {
+        "source": "CD68",
+        "target": "Macrophage_M2_Polarization",
+        "weight": 1.0
+      },
+      {
+        "source": "CD163",
+        "target": "Macrophage_M2_Polarization",
+        "weight": 1.0
+      },
+      {
+        "source": "PDCD1",
+        "target": "Immune_Checkpoint_Exhaustion",
+        "weight": 1.0
+      },
+      {
+        "source": "CD274",
+        "target": "Immune_Checkpoint_Exhaustion",
+        "weight": 1.0
+      },
+      {
+        "source": "LAG3",
+        "target": "Immune_Checkpoint_Exhaustion",
+        "weight": 1.0
+      },
+      {
+        "source": "TIGIT",
+        "target": "Immune_Checkpoint_Exhaustion",
+        "weight": 1.0
+      },
+      {
+        "source": "IDO1",
+        "target": "Immune_Checkpoint_Exhaustion",
+        "weight": 1.0
+      },
+      {
+        "source": "KRT5",
+        "target": "Basal_Like_Stemness",
+        "weight": 1.0
+      },
+      {
+        "source": "KRT14",
+        "target": "Basal_Like_Stemness",
+        "weight": 1.0
+      },
+      {
+        "source": "EGFR",
+        "target": "Basal_Like_Stemness",
+        "weight": 1.0
+      },
+      {
+        "source": "KIT",
+        "target": "Basal_Like_Stemness",
+        "weight": 1.0
+      },
+      {
+        "source": "CD44",
+        "target": "Basal_Like_Stemness",
+        "weight": 1.0
+      },
+      {
+        "source": "PROM1",
+        "target": "Basal_Like_Stemness",
+        "weight": 1.0
+      },
+      {
+        "source": "ALDH1A1",
+        "target": "Basal_Like_Stemness",
+        "weight": 1.0
+      },
+      {
+        "source": "ESR1",
+        "target": "Luminal_A_Differentiation",
+        "weight": 1.0
+      },
+      {
+        "source": "PGR",
+        "target": "Luminal_A_Differentiation",
+        "weight": 1.0
+      },
+      {
+        "source": "FOXA1",
+        "target": "Luminal_A_Differentiation",
+        "weight": 1.0
+      },
+      {
+        "source": "GATA3",
+        "target": "Luminal_A_Differentiation",
+        "weight": 1.0
+      },
+      {
+        "source": "MKI67",
+        "target": "Luminal_B_Proliferation",
+        "weight": 1.0
+      },
+      {
+        "source": "AURKA",
+        "target": "Luminal_B_Proliferation",
+        "weight": 1.0
+      },
+      {
+        "source": "CCNB1",
+        "target": "Luminal_B_Proliferation",
+        "weight": 1.0
+      },
+      {
+        "source": "ERBB2",
+        "target": "Luminal_B_Proliferation",
+        "weight": 1.0
+      },
+      {
+        "source": "MYBL2",
+        "target": "Luminal_B_Proliferation",
+        "weight": 1.0
+      },
+      {
+        "source": "CLDN3",
+        "target": "Claudin_Low_Mesenchymal",
+        "weight": 1.0
+      },
+      {
+        "source": "CLDN4",
+        "target": "Claudin_Low_Mesenchymal",
+        "weight": 1.0
+      },
+      {
+        "source": "CLDN7",
+        "target": "Claudin_Low_Mesenchymal",
+        "weight": 1.0
+      },
+      {
+        "source": "CDH1",
+        "target": "Claudin_Low_Mesenchymal",
+        "weight": 1.0
+      },
+      {
+        "source": "VIM",
+        "target": "Claudin_Low_Mesenchymal",
+        "weight": 1.0
+      },
+      {
+        "source": "TWIST1",
+        "target": "Claudin_Low_Mesenchymal",
+        "weight": 1.0
+      },
+      {
+        "source": "HK2",
+        "target": "Glycolysis_and_Metabolic_Shift",
+        "weight": 1.0
+      },
+      {
+        "source": "SLC2A1",
+        "target": "Glycolysis_and_Metabolic_Shift",
+        "weight": 1.0
+      },
+      {
+        "source": "ENO1",
+        "target": "Glycolysis_and_Metabolic_Shift",
+        "weight": 1.0
+      },
+      {
+        "source": "MET",
+        "target": "Receptor_Tyrosine_Kinase_Signaling",
+        "weight": 1.0
+      },
+      {
+        "source": "FGFR2",
+        "target": "Receptor_Tyrosine_Kinase_Signaling",
+        "weight": 1.0
+      },
+      {
+        "source": "KIT",
+        "target": "Receptor_Tyrosine_Kinase_Signaling",
+        "weight": 1.0
+      },
+      {
+        "source": "PDGFRA",
+        "target": "Receptor_Tyrosine_Kinase_Signaling",
+        "weight": 1.0
+      },
+      {
+        "source": "ABCF1",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "ACTR3B",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "ACVR1B",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "ACVR1C",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "ACVRL1",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "ADAM12",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "ADCY9",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "ADD1",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "ADM",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "AGR2",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "AGT",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "AGTR1",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "ALDOA",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "ANLN",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "ANXA9",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "APH1B",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "APOD",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "APOE",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "AREG",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "ARNT2",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "ASPM",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "ASPN",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "ATAD2",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "ATP10B",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "AURKB",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "AXIN2",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "B3GNT3",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "BAIAP2L1",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "BAIAP3",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "BAMBI",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "BBC3",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "BBOX1",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "BCAS1",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "BCL11A",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "BCL2A1",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "BCL2L1",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "BCL6B",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "BDNF",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "BLM",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "BLVRA",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "BMP2",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "BMP4",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "BMP6",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "BMP7",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "BMP8A",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "BMPR1A",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "BMPR1B",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "BMPR2",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "BNC2",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "BNIP3",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "BORCS7",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "BTG2",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "C5orf38",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "CACNA1D",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "CACNA1H",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "CACNA2D1",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "CACNA2D3",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "CACNG1",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "CACNG4",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "CACNG6",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "CALML5",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "CAMK2B",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "CAV1",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "CBLC",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "CCL2",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "CCL21",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "CCL3L1",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "CCL4",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "CCL5",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "CCL7",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "CCL8",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "CCNA1",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "CCNA2",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "CCND2",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "CCNE1",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "CCNE2",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "CCR1",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "CCR2",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "CCR5",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "CD19",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "CD1E",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "CD24",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "CD27",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "CD276",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "CD34",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "CD36",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "CD84",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "CD8B",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "CDC14A",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "CDC14B",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "CDC25A",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "CDC25B",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "CDC25C",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "CDC6",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "CDC7",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "CDCA1",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "CDCA5",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "CDCA7L",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "CDCA8",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "CDH3",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "CDH5",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "CDK1",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "CDKN1B",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "CDKN1C",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "CDKN2B",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "CDKN2C",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "CDKN2D",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "CDKN3",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "CEACAM5",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "CEACAM6",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "CENPF",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "CEP55",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "CETN2",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "CFD",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "CHAD",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "CHI3L1",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "CHIT1",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "CHRNA5",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "CKB",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "CKMT1A",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "CKS1B",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "CLDN1",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "CLEC14A",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "CLEC5A",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "CMKLR1",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "CNTFR",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "COL11A1",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "COL27A1",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "COL2A1",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "COL4A6",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "COL6A3",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "COL7A1",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "COL9A3",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "COLEC12",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "COMP",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "CPA3",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "CREBBP",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "CRYAB",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "CSF3R",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "CTSW",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "CXADR",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "CXCL10",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "CXCL12",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "CXCL13",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "CXCL5",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "CXCL8",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "CXCL9",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "CXCR6",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "CXorf36",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "CXXC5",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "CYBB",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "CYP4F3",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "DCN",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "DDB2",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "DDR2",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "DDX39A",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "DEPDC1",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "DHRS2",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "DKK2",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "DLGAP5",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "DLL3",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "DLL4",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "DNAJC12",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "DPT",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "DSC2",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "DTX1",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "DTX3",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "DTX4",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "DUSP4",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "DUSP6",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "E2F5",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "ECM2",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "EDN1",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "EDNRB",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "EFNA3",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "EFNA5",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "EGF",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "EGLN2",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "EGLN3",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "EIF2AK3",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "EIF3B",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "EIF4E2",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "EIF4EBP1",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "ELF3",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "ELK3",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "ELOVL2",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "EMCN",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "ENPP2",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "EP300",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "ERCC1",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "EREG",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "ESPL1",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "ETV4",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "ETV7",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "EXO1",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "EYA1",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "EYA2",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "EYA4",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "F3",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "FAM124B",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "FAM198B",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "FAM214A",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "FAM83D",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "FANCF",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "FBN1",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "FGF1",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "FGF10",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "FGF12",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "FGF13",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "FGF18",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "FGF2",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "FGF7",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "FGF9",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "FGFR3",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "FGFR4",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "FGL2",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "FHL1",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "FLI1",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "FLNC",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "FLRT3",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "FLT3",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "FNBP1",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "FOS",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "FOSL1",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "FOXC1",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "FOXC2",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "FOXM1",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "FOXP3",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "FREM2",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "FST",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "FSTL1",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "FSTL3",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "FUT3",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "FXYD3",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "FZD10",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "FZD7",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "FZD8",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "FZD9",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "G6PD",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "GABRP",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "GADD45A",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "GADD45B",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "GADD45G",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "GAS1",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "GATA4",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "GDF15",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "GDF5",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "GGH",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "GHR",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "GJB2",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "GLI3",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "GNG4",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "GNLY",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "GPC4",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "GPR160",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "GPX3",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "GRB2",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "GREM1",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "GRIA3",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "GRIN1",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "GRIN2A",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "GTF2H2",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "GUSB",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "GZMH",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "GZMM",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "HAPLN1",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "HAS1",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "HDAC10",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "HDAC11",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "HDAC5",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "HDAC6",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "HDC",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "HEG1",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "HELLS",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "HEMK1",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "HGF",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "HIST1H1C",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "HIST1H2BH",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "HIST1H3H",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "HIST3H2BB",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "HLA-A",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "HLA-B",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "HLA-C",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "HLA-DMA",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "HLA-DMB",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "HLA-DOB",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "HLA-DPA1",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "HLA-DPB1",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "HLA-DQA1",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "HLA-DQB1",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "HLA-DRA",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "HLA-DRB1",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "HLA-E",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "HMGA1",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "HNF1A",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "HOXA5",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "HOXA7",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "HOXA9",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "HOXB13",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "HOXB3",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "HSPA2",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "IBSP",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "ICAM1",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "ID1",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "ID2",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "ID4",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "IFT140",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "IGF1",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "IGF1R",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "IKZF3",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "IL10RA",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "IL11RA",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "IL12RB2",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "IL13RA1",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "IL1B",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "IL1R2",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "IL1RN",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "IL20RA",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "IL20RB",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "IL22RA2",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "IL24",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "IL2RA",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "IL2RB",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "IL3RA",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "IL4R",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "IL7R",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "INHBA",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "INHBB",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "IRF6",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "IRX1",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "ISM1",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "ITGA6",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "ITGAV",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "ITGB1",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "ITGB3",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "ITGB6",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "ITPR1",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "JAG2",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "JAK3",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "JAM2",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "JCAD",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "JUN",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "KAT2B",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "KCNB1",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "KIAA0040",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "KIF11",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "KIF14",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "KIF23",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "KIF2C",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "KIFC1",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "KLRK1",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "KNTC2",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "KRT17",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "KRT6B",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "KRT7",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "LAD1",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "LAMA3",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "LAMB3",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "LAMC2",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "LEF1",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "LEFTY2",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "LEMD1",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "LEP",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "LEPR",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "LFNG",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "LIF",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "LIFR",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "LINC02381",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "LPL",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "LRP2",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "LRRC32",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "LTB",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "LTBP1",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "MAD2L1",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "MAF",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "MAML2",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "MAP2K4",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "MAP3K12",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "MAPK10",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "MAPK8IP2",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "MAPT",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "MARCO",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "MCM3",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "MDM2",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "MED1",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "MELK",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "MEOX2",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "MFNG",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "MIA",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "MIS18A",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "MLH1",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "MLLT3",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "MLPH",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "MME",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "MMP11",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "MMP14",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "MMP7",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "MMRN2",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "MRE11",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "MS4A2",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "MSR1",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "MT1G",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "MUC1",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "MUS81",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "MYCN",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "MYCT1",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "NASP",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "NCAM1",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "NCAPH2",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "NDP",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "NEIL1",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "NEIL2",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "NEIL3",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "NEO1",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "NETO2",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "NFATC1",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "NFKBIZ",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "NGFR",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "NKG7",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "NOD2",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "NPEPPS",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "NPR1",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "NR4A1",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "NR4A3",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "NRCAM",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "NRDE2",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "NRXN1",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "NRXN3",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "NSD1",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "NSD3",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "NTRK2",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "NUDT1",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "NUMBL",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "NUPR1",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "OAS3",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "OAZ1",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "OCLN",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "OGN",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "OLFML2B",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "ORC6L",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "PALMD",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "PARP1",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "PARP2",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "PARP4",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "PAX5",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "PAX8",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "PBX3",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "PCK1",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "PCNA",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "PDCD1LG2",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "PDE9A",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "PDGFRB",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "PDK4",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "PECAM1",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "PFDN2",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "PGK1",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "PHGDH",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "PIK3CD",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "PIK3CG",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "PIK3R1",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "PIK3R2",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "PIK3R3",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "PIK3R5",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "PIM1",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "PKMYT1",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "PLA1A",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "PLA2G3",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "PLA2G4A",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "PLA2G4F",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "PLAT",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "PLCB1",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "PLCB4",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "PLCE1",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "PLD1",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "PMS2",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "POLD1",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "POLQ",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "POLR2A",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "POPDC3",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "PPARG",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "PPARGC1A",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "PPP2CB",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "PPP2R1A",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "PPP2R2C",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "PRC1",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "PREP",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "PRKAA2",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "PRKACA",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "PRKACB",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "PRKCA",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "PRKCB",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "PRKDC",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "PRKX",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "PRLR",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "PSAT1",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "PSMB10",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "PSMB7",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "PSMB9",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "PTGDS",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "PTGER3",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "PTGS2",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "PTTG1",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "PUM1",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "PYCARD",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "RAC2",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "RAC3",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "RAD51C",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "RAD52",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "RAD54L",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "RARRES3",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "RASAL1",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "RASGRF1",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "RASGRF2",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "RASGRP1",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "RBL1",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "RBL2",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "RBX1",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "RELN",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "RFC4",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "RNASE2",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "RNF103",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "ROBO4",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "ROCK1",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "ROCK2",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "RORA",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "RORB",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "RPS6KA5",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "RPS6KB2",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "RRM2",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "RUNX3",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "S100A14",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "S100A7",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "S1PR1",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "SCARA5",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "SCUBE2",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "SDHA",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "SELE",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "SERBP1",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "SERPINB5",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "SERPINH1",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "SFN",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "SFRP1",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "SFRP2",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "SFRP4",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "SHC2",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "SHC4",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "SHE",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "SHMT2",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "SIDT1",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "SIGIRR",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "SIX1",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "SKA3",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "SKP1",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "SKP2",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "SLC44A4",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "SMAD1",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "SMAD5",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "SMC1B",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "SMURF2",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "SOCS2",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "SOX10",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "SOX17",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "SOX2",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "SOX9",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "SP1",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "SPC25",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "SPDEF",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "SPN",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "SPP1",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "SPRY1",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "SPRY2",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "SPRY4",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "SRPX",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "ST6GALNAC2",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "STC1",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "STK11IP",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "SUV39H2",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "SYTL4",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "TAP1",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "TAP2",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "TAPBP",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "TBC1D10B",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "TBC1D9",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "TBP",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "TBX1",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "TCEAL1",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "TCF4",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "TCF7L1",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "TEK",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "TFDP1",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "TFF1",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "TFF3",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "TFRC",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "TGFB3",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "THBS1",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "THBS2",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "THBS4",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "THY1",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "TIE1",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "TIMP4",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "TLE3",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "TLR4",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "TLX1",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "TMEM45B",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "TMPRSS2",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "TMPRSS4",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "TNFAIP6",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "TNFSF10",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "TNKS2",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "TNN",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "TOP2A",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "TPSAB1",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "TRIP13",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "TSPAN1",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "TSPAN7",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "TTK",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "TTYH1",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "TUBA4A",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "TWIST2",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "TYK2",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "TYMP",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "TYMS",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "UBB",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "UBE2C",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "UBE2T",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "VCAN",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "VEGFD",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "VIT",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "WDR77",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "WEE1",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "WNT10A",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "WNT11",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "WNT2",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "WNT4",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "WNT5A",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "WNT5B",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "WNT6",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "WNT7B",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "WRN",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "WT1",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "XRCC2",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "XRCC3",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "ZBTB16",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "ZFPM2",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "ZFYVE9",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "ZIC2",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      },
+      {
+        "source": "ZNF205",
+        "target": "General_Cancer_Biomarker_Panel",
+        "weight": 1.0
+      }
+    ],
+    "pathway_hallmark_edges": [
+      {
+        "source": "Estrogen_Receptor_Signaling",
+        "target": "Hormonal_Signalling",
+        "weight": 1.0
+      },
+      {
+        "source": "Luminal_A_Differentiation",
+        "target": "Hormonal_Signalling",
+        "weight": 1.0
+      },
+      {
+        "source": "Cell_Cycle_G1_S_Checkpoints",
+        "target": "Cell_Cycle_Activity",
+        "weight": 1.0
+      },
+      {
+        "source": "Luminal_B_Proliferation",
+        "target": "Cell_Cycle_Activity",
+        "weight": 1.0
+      },
+      {
+        "source": "Cytolytic_T_Cell_Immune",
+        "target": "Immune_Activity",
+        "weight": 1.0
+      },
+      {
+        "source": "Interferon_Alpha_Beta_Response",
+        "target": "Immune_Activity",
+        "weight": 1.0
+      },
+      {
+        "source": "Macrophage_M2_Polarization",
+        "target": "Immune_Activity",
+        "weight": 1.0
+      },
+      {
+        "source": "Immune_Checkpoint_Exhaustion",
+        "target": "Immune_Activity",
+        "weight": 1.0
+      },
+      {
+        "source": "NFkB_Immune_Activation",
+        "target": "Immune_Activity",
+        "weight": 1.0
+      },
+      {
+        "source": "EMT_and_Invasive_Plasticity",
+        "target": "EMT_Invasion",
+        "weight": 1.0
+      },
+      {
+        "source": "Extracellular_Matrix_Remodeling",
+        "target": "EMT_Invasion",
+        "weight": 1.0
+      },
+      {
+        "source": "Claudin_Low_Mesenchymal",
+        "target": "EMT_Invasion",
+        "weight": 1.0
+      },
+      {
+        "source": "Wnt_Beta_Catenin_Pathway",
+        "target": "EMT_Invasion",
+        "weight": 1.0
+      },
+      {
+        "source": "HER2_ErbB_Cascade",
+        "target": "Proliferation",
+        "weight": 1.0
+      },
+      {
+        "source": "PI3K_Akt_mTOR_Axis",
+        "target": "Proliferation",
+        "weight": 1.0
+      },
+      {
+        "source": "MAPK_ERK_Mitogenic",
+        "target": "Proliferation",
+        "weight": 1.0
+      },
+      {
+        "source": "Glycolysis_and_Metabolic_Shift",
+        "target": "Proliferation",
+        "weight": 1.0
+      },
+      {
+        "source": "Lipid_Metabolism_Reprogramming",
+        "target": "Proliferation",
+        "weight": 1.0
+      },
+      {
+        "source": "DNA_Repair_and_HRD",
+        "target": "Metastatic_Aggressiveness",
+        "weight": 1.0
+      },
+      {
+        "source": "Hypoxia_and_Angiogenesis",
+        "target": "Metastatic_Aggressiveness",
+        "weight": 1.0
+      },
+      {
+        "source": "Apoptosis_and_Survival",
+        "target": "Metastatic_Aggressiveness",
+        "weight": 1.0
+      },
+      {
+        "source": "Lymph_Node_TME_Stromal",
+        "target": "Metastatic_Aggressiveness",
+        "weight": 1.0
+      },
+      {
+        "source": "Notch_Signaling_Program",
+        "target": "Metastatic_Aggressiveness",
+        "weight": 1.0
+      },
+      {
+        "source": "Hedgehog_Developmental",
+        "target": "Metastatic_Aggressiveness",
+        "weight": 1.0
+      },
+      {
+        "source": "JAK_STAT_Inflammatory",
+        "target": "Metastatic_Aggressiveness",
+        "weight": 1.0
+      },
+      {
+        "source": "TGF_Beta_Smad_Signaling",
+        "target": "Metastatic_Aggressiveness",
+        "weight": 1.0
+      },
+      {
+        "source": "Chromatin_Remodeling_Epigenetic",
+        "target": "Metastatic_Aggressiveness",
+        "weight": 1.0
+      },
+      {
+        "source": "Telomere_Maintenance",
+        "target": "Metastatic_Aggressiveness",
+        "weight": 1.0
+      },
+      {
+        "source": "Autophagy_Lysosomal",
+        "target": "Metastatic_Aggressiveness",
+        "weight": 1.0
+      },
+      {
+        "source": "Basal_Like_Stemness",
+        "target": "Metastatic_Aggressiveness",
+        "weight": 1.0
+      },
+      {
+        "source": "Peroxisome_and_Oxidative_Stress",
+        "target": "Metastatic_Aggressiveness",
+        "weight": 1.0
+      },
+      {
+        "source": "Receptor_Tyrosine_Kinase_Signaling",
+        "target": "Metastatic_Aggressiveness",
+        "weight": 1.0
+      },
+      {
+        "source": "DNA_Methylation_Maintenance",
+        "target": "Metastatic_Aggressiveness",
+        "weight": 1.0
+      },
+      {
+        "source": "Heat_Shock_Stress_Response",
+        "target": "Metastatic_Aggressiveness",
+        "weight": 1.0
+      },
+      {
+        "source": "General_Cancer_Biomarker_Panel",
+        "target": "Metastatic_Aggressiveness",
+        "weight": 1.0
+      }
+    ],
+    "hallmark_organ_edges": [
+      {
+        "source": "Hormonal_Signalling",
+        "target": "Bone",
+        "weight": 0.8
+      },
+      {
+        "source": "Hormonal_Signalling",
+        "target": "Lymph Node",
+        "weight": 0.6
+      },
+      {
+        "source": "Hormonal_Signalling",
+        "target": "Other",
+        "weight": 0.4
+      },
+      {
+        "source": "Hormonal_Signalling",
+        "target": "Liver",
+        "weight": 0.3
+      },
+      {
+        "source": "Hormonal_Signalling",
+        "target": "Lung/Pleura",
+        "weight": 0.3
+      },
+      {
+        "source": "Hormonal_Signalling",
+        "target": "Brain",
+        "weight": 0.1
+      },
+      {
+        "source": "Cell_Cycle_Activity",
+        "target": "Bone",
+        "weight": 0.5
+      },
+      {
+        "source": "Cell_Cycle_Activity",
+        "target": "Liver",
+        "weight": 0.5
+      },
+      {
+        "source": "Cell_Cycle_Activity",
+        "target": "Lung/Pleura",
+        "weight": 0.5
+      },
+      {
+        "source": "Cell_Cycle_Activity",
+        "target": "Brain",
+        "weight": 0.4
+      },
+      {
+        "source": "Cell_Cycle_Activity",
+        "target": "Lymph Node",
+        "weight": 0.6
+      },
+      {
+        "source": "Cell_Cycle_Activity",
+        "target": "Other",
+        "weight": 0.4
+      },
+      {
+        "source": "Immune_Activity",
+        "target": "Lymph Node",
+        "weight": 0.9
+      },
+      {
+        "source": "Immune_Activity",
+        "target": "Lung/Pleura",
+        "weight": 0.6
+      },
+      {
+        "source": "Immune_Activity",
+        "target": "Liver",
+        "weight": 0.5
+      },
+      {
+        "source": "Immune_Activity",
+        "target": "Other",
+        "weight": 0.5
+      },
+      {
+        "source": "Immune_Activity",
+        "target": "Bone",
+        "weight": 0.3
+      },
+      {
+        "source": "Immune_Activity",
+        "target": "Brain",
+        "weight": 0.2
+      },
+      {
+        "source": "EMT_Invasion",
+        "target": "Bone",
+        "weight": 0.9
+      },
+      {
+        "source": "EMT_Invasion",
+        "target": "Liver",
+        "weight": 0.8
+      },
+      {
+        "source": "EMT_Invasion",
+        "target": "Lung/Pleura",
+        "weight": 0.8
+      },
+      {
+        "source": "EMT_Invasion",
+        "target": "Brain",
+        "weight": 0.6
+      },
+      {
+        "source": "EMT_Invasion",
+        "target": "Lymph Node",
+        "weight": 0.7
+      },
+      {
+        "source": "EMT_Invasion",
+        "target": "Other",
+        "weight": 0.5
+      },
+      {
+        "source": "Proliferation",
+        "target": "Liver",
+        "weight": 0.8
+      },
+      {
+        "source": "Proliferation",
+        "target": "Lung/Pleura",
+        "weight": 0.7
+      },
+      {
+        "source": "Proliferation",
+        "target": "Brain",
+        "weight": 0.7
+      },
+      {
+        "source": "Proliferation",
+        "target": "Bone",
+        "weight": 0.6
+      },
+      {
+        "source": "Proliferation",
+        "target": "Lymph Node",
+        "weight": 0.6
+      },
+      {
+        "source": "Proliferation",
+        "target": "Other",
+        "weight": 0.5
+      },
+      {
+        "source": "Metastatic_Aggressiveness",
+        "target": "Brain",
+        "weight": 0.9
+      },
+      {
+        "source": "Metastatic_Aggressiveness",
+        "target": "Liver",
+        "weight": 0.8
+      },
+      {
+        "source": "Metastatic_Aggressiveness",
+        "target": "Lung/Pleura",
+        "weight": 0.8
+      },
+      {
+        "source": "Metastatic_Aggressiveness",
+        "target": "Bone",
+        "weight": 0.8
+      },
+      {
+        "source": "Metastatic_Aggressiveness",
+        "target": "Lymph Node",
+        "weight": 0.7
+      },
+      {
+        "source": "Metastatic_Aggressiveness",
+        "target": "Other",
+        "weight": 0.6
+      }
+    ],
+    "ppi_edges": [
+      {
+        "source": "AR",
+        "target": "BAG1",
+        "string_combined_score": 0.6000000000000001
+      },
+      {
+        "source": "AR",
+        "target": "BCL2",
+        "string_combined_score": 0.6000000000000001
+      },
+      {
+        "source": "AURKA",
+        "target": "BIRC5",
+        "string_combined_score": 0.6000000000000001
+      },
+      {
+        "source": "BAD",
+        "target": "BAX",
+        "string_combined_score": 0.6000000000000001
+      },
+      {
+        "source": "BAD",
+        "target": "BCL2",
+        "string_combined_score": 0.6000000000000001
+      },
+      {
+        "source": "BAG1",
+        "target": "BCL2",
+        "string_combined_score": 0.6000000000000001
+      },
+      {
+        "source": "BAX",
+        "target": "BCL2",
+        "string_combined_score": 0.6000000000000001
+      },
+      {
+        "source": "BCL2",
+        "target": "CA12",
+        "string_combined_score": 0.6000000000000001
+      },
+      {
+        "source": "BRCA1",
+        "target": "BRCA2",
+        "string_combined_score": 0.6000000000000001
+      },
+      {
+        "source": "CCNB1",
+        "target": "CCND1",
+        "string_combined_score": 0.6000000000000001
+      },
+      {
+        "source": "CCNB1",
+        "target": "CDC20",
+        "string_combined_score": 0.6000000000000001
+      },
+      {
+        "source": "CCND1",
+        "target": "CDC20",
+        "string_combined_score": 0.6000000000000001
+      },
+      {
+        "source": "CD163",
+        "target": "CD68",
+        "string_combined_score": 0.6000000000000001
+      },
+      {
+        "source": "CD274",
+        "target": "CD8A",
+        "string_combined_score": 0.6000000000000001
+      },
+      {
+        "source": "CDC20",
+        "target": "CDK4",
+        "string_combined_score": 0.6000000000000001
+      },
+      {
+        "source": "CDC20",
+        "target": "CDK6",
+        "string_combined_score": 0.6000000000000001
+      },
+      {
+        "source": "CDC20",
+        "target": "CDKN1A",
+        "string_combined_score": 0.6000000000000001
+      },
+      {
+        "source": "CDC20",
+        "target": "CDKN2A",
+        "string_combined_score": 0.6000000000000001
+      },
+      {
+        "source": "CDK4",
+        "target": "CDK6",
+        "string_combined_score": 0.6000000000000001
+      },
+      {
+        "source": "CDK4",
+        "target": "CDKN1A",
+        "string_combined_score": 0.6000000000000001
+      },
+      {
+        "source": "CDK4",
+        "target": "CDKN2A",
+        "string_combined_score": 0.6000000000000001
+      },
+      {
+        "source": "CDK6",
+        "target": "CDKN1A",
+        "string_combined_score": 0.6000000000000001
+      },
+      {
+        "source": "CDK6",
+        "target": "CDKN2A",
+        "string_combined_score": 0.6000000000000001
+      },
+      {
+        "source": "CDKN1A",
+        "target": "CDKN2A",
+        "string_combined_score": 0.6000000000000001
+      },
+      {
+        "source": "CLDN3",
+        "target": "CLDN4",
+        "string_combined_score": 0.6000000000000001
+      },
+      {
+        "source": "CLDN3",
+        "target": "CLDN7",
+        "string_combined_score": 0.6000000000000001
+      },
+      {
+        "source": "CLDN4",
+        "target": "CLDN7",
+        "string_combined_score": 0.6000000000000001
+      },
+      {
+        "source": "EGFR",
+        "target": "ERBB2",
+        "string_combined_score": 0.6000000000000001
+      },
+      {
+        "source": "ERBB4",
+        "target": "ESR1",
+        "string_combined_score": 0.6000000000000001
+      },
+      {
+        "source": "FOXA1",
+        "target": "GATA3",
+        "string_combined_score": 0.8
+      },
+      {
+        "source": "GZMA",
+        "target": "GZMB",
+        "string_combined_score": 0.6000000000000001
+      },
+      {
+        "source": "HDAC1",
+        "target": "HDAC2",
+        "string_combined_score": 0.6000000000000001
+      },
+      {
+        "source": "IL6R",
+        "target": "JAK1",
+        "string_combined_score": 0.6000000000000001
+      },
+      {
+        "source": "IL6R",
+        "target": "JAK2",
+        "string_combined_score": 0.6000000000000001
+      },
+      {
+        "source": "JAK1",
+        "target": "JAK2",
+        "string_combined_score": 0.6000000000000001
+      },
+      {
+        "source": "KIT",
+        "target": "KRT14",
+        "string_combined_score": 0.6000000000000001
+      },
+      {
+        "source": "KIT",
+        "target": "KRT5",
+        "string_combined_score": 0.6000000000000001
+      },
+      {
+        "source": "KRT14",
+        "target": "KRT5",
+        "string_combined_score": 0.6000000000000001
+      },
+      {
+        "source": "MAPK1",
+        "target": "MAPK3",
+        "string_combined_score": 0.8
+      },
+      {
+        "source": "MCM2",
+        "target": "MKI67",
+        "string_combined_score": 0.6000000000000001
+      },
+      {
+        "source": "MCM2",
+        "target": "MYBL2",
+        "string_combined_score": 0.6000000000000001
+      },
+      {
+        "source": "MKI67",
+        "target": "MYBL2",
+        "string_combined_score": 0.8
+      },
+      {
+        "source": "MMP3",
+        "target": "MMP9",
+        "string_combined_score": 0.6000000000000001
+      },
+      {
+        "source": "NOTCH1",
+        "target": "NOTCH2",
+        "string_combined_score": 0.6000000000000001
+      },
+      {
+        "source": "NOTCH1",
+        "target": "NOTCH3",
+        "string_combined_score": 0.6000000000000001
+      },
+      {
+        "source": "NOTCH2",
+        "target": "NOTCH3",
+        "string_combined_score": 0.6000000000000001
+      },
+      {
+        "source": "PIP",
+        "target": "PLA2G2A",
+        "string_combined_score": 0.6000000000000001
+      },
+      {
+        "source": "SMAD3",
+        "target": "SMAD4",
+        "string_combined_score": 0.6000000000000001
+      },
+      {
+        "source": "SNAI1",
+        "target": "SNAI2",
+        "string_combined_score": 0.6000000000000001
+      },
+      {
+        "source": "SOCS1",
+        "target": "SOCS3",
+        "string_combined_score": 0.6000000000000001
+      },
+      {
+        "source": "TGFB1",
+        "target": "TGFB2",
+        "string_combined_score": 0.6000000000000001
+      },
+      {
+        "source": "TGFB1",
+        "target": "TGFBR2",
+        "string_combined_score": 0.6000000000000001
+      },
+      {
+        "source": "TGFB2",
+        "target": "TGFBR2",
+        "string_combined_score": 0.6000000000000001
+      },
+      {
+        "source": "TWIST1",
+        "target": "VIM",
+        "string_combined_score": 0.8
+      },
+      {
+        "source": "TWIST1",
+        "target": "ZEB1",
+        "string_combined_score": 0.6000000000000001
+      },
+      {
+        "source": "VIM",
+        "target": "ZEB1",
+        "string_combined_score": 0.6000000000000001
+      },
+      {
+        "source": "VIM",
+        "target": "ZEB2",
+        "string_combined_score": 0.6000000000000001
+      },
+      {
+        "source": "ZEB1",
+        "target": "ZEB2",
+        "string_combined_score": 0.6000000000000001
+      }
+    ]
+  }
+}

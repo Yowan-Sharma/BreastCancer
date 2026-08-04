@@ -1,13 +1,15 @@
+
 # Central Configuration for IEEE Biology-Driven Metastatic Site Prediction Framework
+# REPRODUCIBILITY STUDY RECOMMENDED MODEL: Exp B (Top-150 Biological Panel + Regularized Classifier)
 
 project:
   title: "Biology-Driven Explainable AI Framework for Organ-Specific Breast Cancer Metastasis Prediction"
-  version: "2.0.0"
+  version: "3.0.0"
   random_seed: 42
 
 data:
-  series_matrix_path: "/Users/yowansharma/Desktop/BreastCancer/GSE175692_series_matrix.txt"
-  raw_data_path: "/Users/yowansharma/Desktop/BreastCancer/GSE175692_raw_data.txt"
+  series_matrix_path: "./data/geo/GSE175692_series_matrix.txt"
+  raw_data_path: "./data/geo/GSE175692_series_matrix.txt"
   accession: "GSE175692"
   n_samples: 184
   n_genes: 771
@@ -24,11 +26,42 @@ harmonisation:
   variance_threshold: 0.01
   apply_zscore: true
 
+feature_selection:
+  enabled: true
+  top_k_genes: 150
+  multi_criteria_weights:
+    diff_expr: 0.20
+    pathway_rel: 0.20
+    graph_cent: 0.20
+    khgt_attn: 0.20
+    mutual_info: 0.20
+
+hbkg:
+  enabled: true
+  embedding_dim: 16
+  ppi_threshold: 0.400
+  use_sparse_masking: true
+  graph_schema_path: "./data/knowledge_graph/hbkg_nodes_edges.json"
+  dynamic_patient_graph: true
+  dpg:
+    kappa: 1.0
+    alpha: 1.0
+    gamma_organ: 1.0
+  khgt:
+    enabled: true
+    embedding_dim: 16
+    num_heads: 4
+    num_bases: 2
+    prior_temperature: 1.0
+    cross_scale_attention: true
+    dropout: 0.100
+
 cbre:
   latent_dim: 6
-  epochs: 200
-  batch_size: 32
-  learning_rate: 0.001
+  epochs: 100
+  batch_size: 64
+  learning_rate: 0.00100
+  weight_decay: 0.00100
   states:
     - "Hormonal_Signalling"
     - "Cell_Cycle"
@@ -40,17 +73,17 @@ cbre:
 cgile:
   num_heads: 2
   embed_dim: 6
+  learning_rate: 0.00100
+  epochs: 30
 
 amsoe:
   candidate_models:
-    - "LightGBM"
-    - "HistGradientBoosting"
+    - "Logistic Regression"
+    - "Random Forest"
     - "ExtraTrees"
-    - "XGBoost"
-    - "SVM"
+    - "HistGradientBoosting"
   primary_metric: "macro_f1"
   cv_folds: 5
-  n_iter_search: 10
 
 evaluation:
   figures_dir: "./output/figures"

@@ -1,0 +1,56 @@
+amsoe:
+  candidate_models:
+  - LightGBM
+  - HistGradientBoosting
+  - ExtraTrees
+  - XGBoost
+  - SVM
+  cv_folds: 5
+  n_iter_search: 10
+  primary_metric: macro_f1
+cbre:
+  batch_size: 32
+  epochs: 50
+  latent_dim: 6
+  learning_rate: 0.001
+  states:
+  - Hormonal_Signalling
+  - Cell_Cycle
+  - Immune_Activity
+  - EMT_Invasion
+  - Proliferation
+  - Metastatic_Aggressiveness
+cgile:
+  embed_dim: 6
+  num_heads: 2
+data:
+  accession: GSE175692
+  n_genes: 771
+  n_samples: 184
+  raw_data_path: ./data/geo/GSE175692_series_matrix.txt
+  series_matrix_path: ./data/geo/GSE175692_series_matrix.txt
+evaluation:
+  dpi: 300
+  figures_dir: ./output/figures
+  reports_dir: ./output/reports
+harmonisation:
+  apply_zscore: true
+  variance_threshold: 0.01
+hbkg:
+  embedding_dim: 32
+  enabled: true
+  graph_schema_path: ./data/knowledge_graph/hbkg_nodes_edges.json
+  ppi_threshold: 0.4
+  use_sparse_masking: true
+project:
+  random_seed: 42
+  title: Biology-Driven Explainable AI Framework for Organ-Specific Breast Cancer
+    Metastasis Prediction
+  version: 2.0.0
+target_organs:
+- Brain
+- Bone
+- Liver
+- Lung/Pleura
+- Lymph Node
+- Other

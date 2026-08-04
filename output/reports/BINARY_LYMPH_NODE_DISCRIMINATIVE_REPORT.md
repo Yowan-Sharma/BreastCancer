@@ -22,11 +22,11 @@ Exported Deliverable: [`binary_lymph_benchmark.csv`](file:///Users/yowansharma/D
 
 | Candidate Model | ROC-AUC | PR-AUC (Avg Precision) | Precision | Recall (True Positives) | F1-Score | Stratified Accuracy | Diagnostic Finding |
 |:---|:---:|:---:|:---:|:---:|:---:|:---:|---|
-| **ExtraTrees** | **`0.4902`** | **`0.1007`** | `0.0%` | **`0.0%` (0/3)** | `0.0000` | `91.9%` | Feature Learning Bottleneck |
-| **Binary Soft Voting Ensemble** | **`0.4804`** | **`0.1067`** | `0.0%` | **`0.0%` (0/3)** | `0.0000` | `86.5%` | Feature Learning Bottleneck |
-| **Logistic Regression** | **`0.4412`** | **`0.1135`** | `0.0%` | **`0.0%` (0/3)** | `0.0000` | `86.5%` | Feature Learning Bottleneck |
-| **HistGradientBoosting** | **`0.3725`** | **`0.1071`** | `0.0%` | **`0.0%` (0/3)** | `0.0000` | `83.8%` | Feature Learning Bottleneck |
-| **MLP Neural Net** | **`0.2647`** | **`0.0714`** | `0.0%` | **`0.0%` (0/3)** | `0.0000` | `86.5%` | Feature Learning Bottleneck |
+| **MLP Neural Net** | **`0.4902`** | **`0.1029`** | `0.0%` | **`0.0%` (0/3)** | `0.0000` | `86.5%` | Feature Learning Bottleneck |
+| **HistGradientBoosting** | **`0.4412`** | **`0.1138`** | `0.0%` | **`0.0%` (0/3)** | `0.0000` | `86.5%` | Feature Learning Bottleneck |
+| **Logistic Regression** | **`0.4314`** | **`0.1226`** | `0.0%` | **`0.0%` (0/3)** | `0.0000` | `86.5%` | Feature Learning Bottleneck |
+| **Binary Soft Voting Ensemble** | **`0.4118`** | **`0.0953`** | `0.0%` | **`0.0%` (0/3)** | `0.0000` | `86.5%` | Feature Learning Bottleneck |
+| **ExtraTrees** | **`0.3235`** | **`0.0736`** | `0.0%` | **`0.0%` (0/3)** | `0.0000` | `91.9%` | Feature Learning Bottleneck |
 
 ---
 
@@ -60,7 +60,7 @@ TRUE LYMPH NODE (3)          3                     0
 > Even distinguishing Lymph Node from all other organs is challenging (Binary ROC-AUC = **0.4902**, Recall = **0.0%**). The limitation lies in the feature representation or available biological signal.
 
 - **Top Binary ROC-AUC**: **`0.4902`** (vs random chance `0.5000`)
-- **Top Binary PR-AUC**: **`0.1007`** (vs random chance `0.0810`)
+- **Top Binary PR-AUC**: **`0.1029`** (vs random chance `0.0810`)
 - **Top Binary Lymph Node Recall**: **`0.0%`** (`0/3` correct)
 
 ---

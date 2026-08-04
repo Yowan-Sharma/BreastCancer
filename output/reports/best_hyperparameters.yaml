@@ -1,0 +1,13 @@
+# Final Optuna Bayesian Optimization Best Hyperparameters (Trial 19)
+top_k_genes: 175
+learning_rate: 0.0007836447524050641
+weight_decay: 0.004276340804536051
+dropout_rate: 0.2778137508738955
+khgt_hidden_dim: 16
+khgt_num_layers: 4
+khgt_num_heads: 4
+batch_size: 64
+early_stopping_patience: 19
+rf_max_depth: 7
+xgb_lr: 0.1400755333058231
+best_cv_macro_f1: 0.9328767660910519

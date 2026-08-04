@@ -37,7 +37,7 @@ Other,Other
 Lung/Pleura,Lung/Pleura
 Liver,Liver
 Other,Other
-Lymph Node,Lymph Node
+Lymph Node,Other
 Bone,Bone
 Lymph Node,Other
 Brain,Brain
@@ -46,17 +46,17 @@ Other,Other
 Liver,Liver
 Lymph Node,Other
 Bone,Bone
-Lung/Pleura,Lymph Node
-Bone,Bone
+Lung/Pleura,Bone
+Bone,Brain
 Brain,Brain
 Brain,Brain
 Other,Other
 Brain,Brain
-Bone,Lung/Pleura
+Bone,Bone
 Liver,Liver
 Bone,Other
 Liver,Liver
-Other,Lymph Node
+Other,Lung/Pleura
 Other,Other
 Lymph Node,Lymph Node
 Liver,Liver
@@ -73,7 +73,7 @@ Brain,Brain
 Lung/Pleura,Other
 Bone,Other
 Other,Other
-Lung/Pleura,Lymph Node
+Lung/Pleura,Other
 Other,Other
 Lung/Pleura,Lung/Pleura
 Bone,Bone
@@ -84,7 +84,7 @@ Other,Other
 Brain,Brain
 Bone,Bone
 Other,Other
-Other,Lung/Pleura
+Other,Other
 Liver,Liver
 Liver,Liver
 Lymph Node,Lymph Node
@@ -104,7 +104,7 @@ Other,Other
 Other,Other
 Other,Other
 Other,Other
-Lung/Pleura,Lung/Pleura
+Lung/Pleura,Other
 Liver,Liver
 Other,Other
 Other,Brain
@@ -122,7 +122,7 @@ Lymph Node,Lymph Node
 Lymph Node,Lymph Node
 Brain,Brain
 Other,Lung/Pleura
-Liver,Other
+Liver,Brain
 Lung/Pleura,Lung/Pleura
 Bone,Bone
 Other,Other

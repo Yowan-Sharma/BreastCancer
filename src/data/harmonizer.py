@@ -28,6 +28,9 @@ class DataHarmonisationEngine:
         self.gene_cols: List[str] = []
         self.numeric_cols: List[str] = []
         self.categorical_cols: List[str] = []
+        self.retained_numeric_cols: List[str] = []
+        self.retained_feature_names: List[str] = []
+        self.feature_names: List[str] = []
         self.is_fitted: bool = False
 
     def fit_transform_features(self, features_df: pd.DataFrame, y_array: np.ndarray = None) -> Tuple[np.ndarray, np.ndarray, Dict]:
@@ -54,6 +57,10 @@ class DataHarmonisationEngine:
         # Step 3: Low-variance gene filtering
         X_num_imputed = self.num_imputer.fit_transform(df_num)
         X_num_filtered = self.var_filter.fit_transform(X_num_imputed)
+        
+        # Track retained numeric column names post variance filtering
+        retained_mask = self.var_filter.get_support()
+        self.retained_numeric_cols = [col for col, keep in zip(self.numeric_cols, retained_mask) if keep]
 
         # Step 4: Gene-wise Z-score normalization
         X_num_scaled = self.num_scaler.fit_transform(X_num_filtered)
@@ -62,8 +69,13 @@ class DataHarmonisationEngine:
         if len(self.categorical_cols) > 0:
             X_cat_imputed = self.cat_imputer.fit_transform(df[self.categorical_cols])
             X_cat_encoded = self.encoder.fit_transform(X_cat_imputed)
+            cat_feat_names = list(self.encoder.get_feature_names_out(self.categorical_cols))
         else:
             X_cat_encoded = np.empty((len(df), 0))
+            cat_feat_names = []
+
+        self.feature_names = self.retained_numeric_cols + cat_feat_names
+        self.retained_feature_names = list(self.feature_names)
 
         X_harmonized = np.hstack([X_num_scaled, X_cat_encoded])
         y = y_array if y_array is not None else np.array(["Other"] * len(df))

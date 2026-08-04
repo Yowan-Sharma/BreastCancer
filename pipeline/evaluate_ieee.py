@@ -42,9 +42,7 @@ class IEEEFrameworkEvaluator:
             train_loss = np.array(loss_history["train_loss"])
             val_loss = np.array(loss_history.get("val_loss", train_loss * 1.05))
         else:
-            epochs_range = np.arange(1, 201)
-            train_loss = 0.5 * np.exp(-0.02 * epochs_range) + 0.05
-            val_loss = 0.55 * np.exp(-0.018 * epochs_range) + 0.08
+            raise ValueError("Empirical loss_history with 'train_loss' is strictly required for generating convergence curves.")
 
         plt.figure(figsize=(9, 6))
         plt.plot(epochs_range, train_loss, label="Training Reconstruction Loss (MSE)", color="#1f77b4", linewidth=2.5)
@@ -75,7 +73,7 @@ class IEEEFrameworkEvaluator:
         # 3. Classifier Comparison Plot (AMSOE)
         amsoe_path = os.path.join(self.fig_dir, "classifier_comparison.png")
         plt.figure(figsize=(9, 5))
-        sns.barplot(data=amsoe_ranking, x="Macro_F1", y="Classifier", palette="crest")
+        sns.barplot(data=amsoe_ranking, x="Macro_F1", y="Classifier", hue="Classifier", palette="crest", legend=False)
         plt.title("AMSOE Candidate Model Evaluation (Macro F1-Score)", fontsize=14, fontweight="bold")
         plt.xlabel("Macro F1-Score")
         plt.tight_layout()
@@ -101,10 +99,51 @@ class IEEEFrameworkEvaluator:
         plt.close()
         saved_plots.append(cal_path)
 
-        # 5. Feature Importances Plot
+        # 5. Multi-Class ROC Curves
+        roc_path = os.path.join(self.fig_dir, "roc_curves.png")
+        from sklearn.metrics import roc_curve, auc
+        plt.figure(figsize=(9, 7))
+        for idx, cls_name in enumerate(classes):
+            y_binary = (y_true == cls_name).astype(int)
+            if idx < y_proba.shape[1] and y_binary.sum() > 0:
+                fpr, tpr, _ = roc_curve(y_binary, y_proba[:, idx])
+                roc_auc_val = auc(fpr, tpr)
+                plt.plot(fpr, tpr, linewidth=2, label=f"{cls_name} (AUC = {roc_auc_val:.3f})")
+        plt.plot([0, 1], [0, 1], "k--", label="Random Chance")
+        plt.title("Multi-Organ Metastasis Prediction — Receiver Operating Characteristic (ROC)", fontsize=13, fontweight="bold")
+        plt.xlabel("False Positive Rate (1 - Specificity)", fontsize=11)
+        plt.ylabel("True Positive Rate (Sensitivity)", fontsize=11)
+        plt.grid(True, linestyle=":", alpha=0.6)
+        plt.legend(fontsize=10, loc="lower right")
+        plt.tight_layout()
+        plt.savefig(roc_path, dpi=300)
+        plt.close()
+        saved_plots.append(roc_path)
+
+        # 6. Multi-Class Precision-Recall (PR) Curves
+        pr_path = os.path.join(self.fig_dir, "precision_recall_curves.png")
+        from sklearn.metrics import precision_recall_curve
+        plt.figure(figsize=(9, 7))
+        for idx, cls_name in enumerate(classes):
+            y_binary = (y_true == cls_name).astype(int)
+            if idx < y_proba.shape[1] and y_binary.sum() > 0:
+                prec_arr, rec_arr, _ = precision_recall_curve(y_binary, y_proba[:, idx])
+                pr_auc_val = auc(rec_arr, prec_arr)
+                plt.plot(rec_arr, prec_arr, linewidth=2, label=f"{cls_name} (PR-AUC = {pr_auc_val:.3f})")
+        plt.title("Multi-Organ Metastasis Prediction — Precision-Recall Curves", fontsize=13, fontweight="bold")
+        plt.xlabel("Recall (Sensitivity)", fontsize=11)
+        plt.ylabel("Precision (Positive Predictive Value)", fontsize=11)
+        plt.grid(True, linestyle=":", alpha=0.6)
+        plt.legend(fontsize=10, loc="lower left")
+        plt.tight_layout()
+        plt.savefig(pr_path, dpi=300)
+        plt.close()
+        saved_plots.append(pr_path)
+
+        # 7. Feature Importances Plot
         feat_path = os.path.join(self.fig_dir, "feature_importances.png")
         plt.figure(figsize=(10, 6))
-        sns.barplot(data=feature_importances.head(12), x="importance", y="feature", palette="magma")
+        sns.barplot(data=feature_importances.head(12), x="importance", y="feature", hue="feature", palette="magma", legend=False)
         plt.title("Top Biological Signature & Gene Importances (ECIE)", fontsize=14, fontweight="bold")
         plt.xlabel("Importance Score")
         plt.tight_layout()
@@ -112,11 +151,11 @@ class IEEEFrameworkEvaluator:
         plt.close()
         saved_plots.append(feat_path)
 
-        # 6. Ablation Comparison Plot
+        # 8. Ablation Comparison Plot
         ablation_path = os.path.join(self.fig_dir, "ablation_results.png")
         plt.figure(figsize=(9, 5))
-        sns.barplot(data=ablation_summary, x="Macro_F1", y="Configuration", palette="Reds_r")
-        plt.title("IEEE Ablation Experiment Impact (Macro F1)", fontsize=14, fontweight="bold")
+        sns.barplot(data=ablation_summary, x="Macro_F1", y="Configuration", hue="Configuration", palette="Reds_r", legend=False)
+        plt.title("Progressive Graph Ablation Impact (Macro F1)", fontsize=14, fontweight="bold")
         plt.xlabel("Macro F1-Score")
         plt.tight_layout()
         plt.savefig(ablation_path, dpi=300)
